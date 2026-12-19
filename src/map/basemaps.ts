@@ -211,8 +211,37 @@ const TUNING: Partial<Record<BasemapId, Record<string, LayerPatch | 'hide'>>> = 
   },
 };
 
+const NUMERIC_COMPARISONS = new Set(['<', '<=', '>', '>=']);
+
+/**
+ * Make numeric comparisons on feature properties null-safe: `["<=", ["get", "k"], 6]` becomes
+ * `["all", ["has", "k"], ["<=", ["get", "k"], 6]]`. OpenFreeMap's shield layers compare
+ * `ref_length` this way, and every road without a ref would otherwise log "Expected value to be of
+ * type number, but found null instead" from the worker. The result is unchanged (false either way).
+ */
+export function guardNullComparisons(expr: unknown): unknown {
+  if (!Array.isArray(expr)) return expr;
+  const [op, a, b] = expr;
+  if (
+    expr.length === 3 &&
+    typeof op === 'string' &&
+    NUMERIC_COMPARISONS.has(op) &&
+    Array.isArray(a) &&
+    a.length === 2 &&
+    a[0] === 'get' &&
+    typeof a[1] === 'string' &&
+    typeof b === 'number'
+  ) {
+    return ['all', ['has', a[1]], expr];
+  }
+  return expr.map(guardNullComparisons);
+}
+
 function tuneLayer(id: BasemapId, layer: LayerSpecification): LayerSpecification {
   let out = layer as LayerSpecification & { paint?: Record<string, unknown>; layout?: Record<string, unknown> };
+  if ('filter' in out && out.filter) {
+    out = { ...out, filter: guardNullComparisons(out.filter) } as typeof out;
+  }
   const patch = TUNING[id]?.[layer.id];
   if (patch === 'hide') {
     return { ...out, layout: { ...(out.layout ?? {}), visibility: 'none' } } as LayerSpecification;
