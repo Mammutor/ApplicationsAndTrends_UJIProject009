@@ -1,0 +1,254 @@
+/*
+ * Salam Baghdad: design tokens.
+ *
+ * These custom properties are the CONTRACT between modules. Every page/module uses them with a
+ * fallback, e.g. `color: var(--sb-color-primary, #0E5A73)`. Rename nothing; add freely.
+ * Full guide: docs/DESIGN_SYSTEM.md.
+ *
+ * Palette: deep Tigris teal (primary), Kadhimiya gold (accent), Abbasid brick terracotta,
+ * sand/ivory surfaces and dark ink text. All text pairs are validated at >= 4.5:1, and
+ * control borders, focus rings and pin colors at >= 3:1 (see the report in DESIGN_SYSTEM.md).
+ *
+ * BREAKPOINTS (custom properties cannot be used inside @media, so they are documented here;
+ * use min-width queries, mobile first):
+ *   xs  360px   smallest supported phone
+ *   sm  480px   large phones
+ *   md  768px   tablets / small laptops. Bottom sheet becomes side panel, 2-col forms.
+ *   lg  1024px  laptops. Console shows list + map side by side.
+ *   xl  1280px  desktops. Console adds the inline drawer column.
+ *   2xl 1536px  wide screens
+ * Header nav collapses into the mobile menu below 960px.
+ */
+@layer sb.reset, sb.tokens, sb.base, sb.layout, sb.components, sb.utilities, sb.motion;
+
+@layer sb.tokens {
+  :root {
+    /* ---------------------------------------------------------------- Typography */
+    --sb-font-sans: 'Inter Variable', 'Inter', 'Noto Kufi Arabic Variable', ui-sans-serif, system-ui, -apple-system,
+      'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --sb-font-display: 'Fraunces Variable', 'Fraunces', 'Noto Kufi Arabic Variable', ui-serif, Georgia, Cambria,
+      'Times New Roman', serif;
+    --sb-font-arabic: 'Noto Kufi Arabic Variable', 'Noto Kufi Arabic', 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI',
+      Tahoma, sans-serif;
+    --sb-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+    /* Type scale: rem based (16px root). Fluid steps use clamp(min, preferred, max). */
+    --sb-text-xs: 0.75rem; /* 12px  captions, counters */
+    --sb-text-sm: 0.875rem; /* 14px  secondary UI text */
+    --sb-text-ui: 0.9375rem; /* 15px  dense UI (lists, tables, console) */
+    --sb-text-md: 1rem; /* 16px  body, inputs (never smaller on inputs: avoids iOS zoom) */
+    --sb-text-lg: 1.125rem; /* 18px  */
+    --sb-text-xl: 1.25rem; /* 20px  lead on mobile, card titles */
+    --sb-text-2xl: 1.5rem; /* 24px  */
+    --sb-text-3xl: clamp(1.75rem, 1.45rem + 1.1vw, 2.25rem); /* 28 -> 36 */
+    --sb-text-4xl: clamp(2.125rem, 1.6rem + 2vw, 3rem); /* 34 -> 48  section titles */
+    --sb-text-5xl: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem); /* 40 -> 68  hero */
+    --sb-text-display: clamp(2.75rem, 1.6rem + 4.8vw, 5.25rem); /* 44 -> 84  big hero */
+
+    --sb-weight-regular: 400;
+    --sb-weight-medium: 500;
+    --sb-weight-semibold: 600;
+    --sb-weight-bold: 700;
+    --sb-weight-heading: 650; /* Inter headings */
+    --sb-weight-display: 560; /* Fraunces display */
+
+    --sb-leading-none: 1;
+    --sb-leading-tight: 1.12;
+    --sb-leading-snug: 1.3;
+    --sb-leading-normal: 1.5;
+    --sb-leading-relaxed: 1.65;
+    --sb-leading-arabic: 1.85; /* Kufi has tall ascenders and descenders */
+
+    --sb-tracking-tighter: -0.03em; /* display */
+    --sb-tracking-tight: -0.015em; /* headings */
+    --sb-tracking-normal: 0;
+    --sb-tracking-wide: 0.04em;
+    --sb-tracking-caps: 0.14em; /* eyebrows, uppercase labels */
+
+    /* ---------------------------------------------------------------- Brand colors (contract) */
+    --sb-color-primary: #0e5a73; /* Tigris teal */
+    --sb-color-primary-strong: #0a4357;
+    --sb-color-primary-soft: #e3f1f4;
+    --sb-color-accent: #c9971c; /* Kadhimiya gold */
+    --sb-color-accent-soft: #f8eed3;
+    --sb-color-terracotta: #b5532e; /* Abbasid brick */
+
+    /* Brand extras */
+    --sb-color-primary-hover: #0c4f65;
+    --sb-color-primary-tint: #c4e1e8; /* borders/rings on primary-soft */
+    --sb-color-accent-strong: #a87a12; /* gold icons/borders on light bg (3.9:1 on white) */
+    --sb-color-accent-text: #80600f; /* gold TEXT on light bg (>= 4.5:1 incl. accent-soft) */
+    --sb-color-accent-bright: #e8bc55; /* gold on dark (ink / primary) */
+    --sb-color-terracotta-soft: #f7e6de;
+    --sb-color-terracotta-text: #a84b28;
+
+    /* ---------------------------------------------------------------- Neutrals (contract) */
+    --sb-color-bg: #fbf8f3; /* ivory page background */
+    --sb-color-surface: #ffffff;
+    --sb-color-surface-2: #f4eee5; /* sand */
+    --sb-color-border: #e6ded2;
+    --sb-color-text: #18232d; /* ink */
+    --sb-color-text-muted: #5c6873;
+    --sb-color-text-inverse: #ffffff;
+
+    /* Neutral extras */
+    --sb-color-surface-3: #ece4d7; /* pressed sand, skeleton base */
+    --sb-color-surface-hover: #faf6f0; /* row hover on white */
+    --sb-color-border-subtle: #efe9df; /* hairline dividers */
+    --sb-color-border-strong: #978b7c; /* form-control borders: >= 3:1 on white and ivory */
+    --sb-color-text-subtle: #66707b; /* placeholders: >= 4.6:1 on white and ivory */
+    --sb-color-ink: #0d2230; /* dark sections, footer, toasts */
+    --sb-color-ink-2: #13303f;
+    --sb-color-on-ink: #f4efe7;
+    --sb-color-on-ink-muted: #a8b7c1;
+
+    /* ---------------------------------------------------------------- Feedback (contract) */
+    --sb-color-success: #1f9254;
+    --sb-color-warning: #d98e04; /* fills/accents only: 2.7:1 on white, never text */
+    --sb-color-danger: #c93a3a;
+    --sb-color-info: #1c6dd0;
+
+    /* Feedback extras: -soft = tinted background, -strong = solid fill with white text/glyph,
+       -text = text/icons on white or on the matching -soft background (all >= 4.5:1). */
+    --sb-color-success-soft: #e2f3e8;
+    --sb-color-success-strong: #177a44;
+    --sb-color-success-text: #136b3b;
+    --sb-color-warning-soft: #fcf0d8;
+    --sb-color-warning-strong: #b86e00;
+    --sb-color-warning-text: #8a5300;
+    --sb-color-danger-soft: #fbe7e5;
+    --sb-color-danger-strong: #ae2f2f;
+    --sb-color-danger-text: #a8282a;
+    --sb-color-info-soft: #e4eefb;
+    --sb-color-info-strong: #1556a8;
+    --sb-color-info-text: #1556a8;
+
+    /* Focus indicator (>= 3:1 against bg, surface and surface-2) */
+    --sb-color-focus: #0f6e8c;
+    --sb-color-focus-on-dark: #f2c14e;
+    --sb-focus-ring-width: 2px;
+    --sb-focus-ring-offset: 2px;
+    /* Box-shadow ring for elements whose outline would be clipped (overflow hidden, inset rows) */
+    --sb-focus-ring: 0 0 0 2px var(--sb-color-surface, #fff), 0 0 0 4px var(--sb-color-focus, #0f6e8c);
+    --sb-focus-halo: 0 0 0 4px color-mix(in srgb, var(--sb-color-primary, #0e5a73) 18%, transparent);
+
+    /* Overlays */
+    --sb-color-scrim: rgb(13 34 48 / 0.46);
+    --sb-color-selection: #f1dfae;
+
+    /* ---------------------------------------------------------------- Radii (contract) */
+    --sb-radius-xs: 4px;
+    --sb-radius-sm: 8px;
+    --sb-radius-md: 12px;
+    --sb-radius-lg: 16px;
+    --sb-radius-xl: 24px;
+    --sb-radius-pill: 999px;
+
+    /* ---------------------------------------------------------------- Shadows (warm ink tint) */
+    --sb-shadow-sm: 0 1px 2px rgb(24 35 45 / 0.06), 0 1px 3px rgb(24 35 45 / 0.06);
+    --sb-shadow-md: 0 2px 4px -1px rgb(24 35 45 / 0.06), 0 8px 18px -6px rgb(24 35 45 / 0.12);
+    --sb-shadow-lg: 0 4px 10px -4px rgb(24 35 45 / 0.1), 0 20px 40px -14px rgb(24 35 45 / 0.22);
+    --sb-shadow-xl: 0 10px 24px -10px rgb(13 34 48 / 0.18), 0 36px 72px -24px rgb(13 34 48 / 0.38);
+    --sb-shadow-inset: inset 0 1px 2px rgb(24 35 45 / 0.06);
+    --sb-shadow-primary: 0 1px 2px rgb(10 67 87 / 0.25), 0 6px 16px -6px rgb(10 67 87 / 0.45);
+
+    /* ---------------------------------------------------------------- Spacing (contract: 1..8) */
+    --sb-space-1: 4px;
+    --sb-space-2: 8px;
+    --sb-space-3: 12px;
+    --sb-space-4: 16px;
+    --sb-space-5: 24px;
+    --sb-space-6: 32px;
+    --sb-space-7: 48px;
+    --sb-space-8: 64px;
+    --sb-space-9: 80px;
+    --sb-space-10: 96px;
+    --sb-space-section: clamp(56px, 4rem + 4vw, 120px); /* marketing section padding */
+
+    /* ---------------------------------------------------------------- Layout */
+    --sb-container: 1200px;
+    --sb-container-narrow: 760px;
+    --sb-container-wide: 1440px;
+    --sb-gutter: clamp(16px, 3.2vw, 40px);
+    --sb-header-h: 68px;
+    --sb-header-h-app: 56px;
+    --sb-control-h-sm: 36px;
+    --sb-control-h-md: 44px; /* = minimum touch target */
+    --sb-control-h-lg: 52px;
+    --sb-map-inset: 16px; /* distance of floating map panels from the map edge */
+    --sb-toast-offset: 24px; /* raise when a bottom sheet/toolbar occupies the bottom edge */
+
+    /* ---------------------------------------------------------------- Z-index (contract) */
+    --sb-z-base: 0;
+    --sb-z-panel: 20; /* floating panels over the map */
+    --sb-z-sticky: 40;
+    --sb-z-header: 50;
+    --sb-z-dropdown: 60;
+    --sb-z-overlay: 100; /* scrim, drawer, bottom sheet, mobile menu */
+    --sb-z-modal: 200;
+    --sb-z-toast: 300;
+    --sb-z-tooltip: 400;
+
+    /* ---------------------------------------------------------------- Motion */
+    --sb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --sb-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --sb-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    --sb-duration-fast: 120ms;
+    --sb-duration-base: 200ms;
+    --sb-duration-slow: 320ms;
+    --sb-duration-slower: 480ms;
+    --sb-transition-colors: color var(--sb-duration-fast) var(--sb-ease-out),
+      background-color var(--sb-duration-fast) var(--sb-ease-out), border-color var(--sb-duration-fast) var(--sb-ease-out),
+      box-shadow var(--sb-duration-base) var(--sb-ease-out);
+
+    /* ---------------------------------------------------------------- Glass (floating map panels) */
+    --sb-glass-bg: rgb(255 255 255 / 0.8);
+    --sb-glass-bg-strong: rgb(255 255 255 / 0.92);
+    --sb-glass-bg-dark: rgb(13 34 48 / 0.76);
+    --sb-glass-border: rgb(255 255 255 / 0.7);
+    --sb-glass-blur: 16px;
+    --sb-glass-shadow: 0 1px 2px rgb(13 34 48 / 0.08), 0 12px 32px -12px rgb(13 34 48 / 0.3),
+      inset 0 1px 0 rgb(255 255 255 / 0.65);
+
+    /* ---------------------------------------------------------------- Categories & status
+       Defaults mirror src/lib/categories.ts (the single source of truth). applyThemeVars() in
+       src/ui/theme.ts re-applies them at runtime, and src/ui/theme.test.ts fails if they drift. */
+    --cat-hotel: #1c6dd0;
+    --cat-hostel: #25409b;
+    --cat-cafe: #875631;
+    --cat-restaurant: #e0561b;
+    --cat-museum: #8135cb;
+    --cat-heritage: #a87708;
+    --cat-religious: #00796e;
+    --cat-park: #3a9441;
+    --cat-shopping: #c9285c;
+    --cat-attraction: #c93aa8;
+    --cat-other: #636e7a;
+
+    --status-pending: #b86e00;
+    --status-approved: #1f9254;
+    --status-rejected: #c93a3a;
+
+    /* Component hooks: elements get these via [data-cat] / [data-status] (below) or inline
+       style="--cat-color: #hex" (catVar()). */
+    --cat-color: var(--cat-other);
+    --status-color: var(--status-pending);
+  }
+
+  /* CSP-friendly alternative to inline styles: <span class="sb-cat-icon" data-cat="hotel"> */
+  [data-cat='hotel'] { --cat-color: var(--cat-hotel); }
+  [data-cat='hostel'] { --cat-color: var(--cat-hostel); }
+  [data-cat='cafe'] { --cat-color: var(--cat-cafe); }
+  [data-cat='restaurant'] { --cat-color: var(--cat-restaurant); }
+  [data-cat='museum'] { --cat-color: var(--cat-museum); }
+  [data-cat='heritage'] { --cat-color: var(--cat-heritage); }
+  [data-cat='religious'] { --cat-color: var(--cat-religious); }
+  [data-cat='park'] { --cat-color: var(--cat-park); }
+  [data-cat='shopping'] { --cat-color: var(--cat-shopping); }
+  [data-cat='attraction'] { --cat-color: var(--cat-attraction); }
+  [data-cat='other'] { --cat-color: var(--cat-other); }
+
+  [data-status='pending'] { --status-color: var(--status-pending); }
+  [data-status='approved'] { --status-color: var(--status-approved); }
+  [data-status='rejected'] { --status-color: var(--status-rejected); }
+}

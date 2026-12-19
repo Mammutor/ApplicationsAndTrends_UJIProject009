@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.github
+.vite
+*.log
+.env
+.env.*
+!.env.example
+data/osm/cache
+dev
+docs
+arcgis
+*.md
+!README.md

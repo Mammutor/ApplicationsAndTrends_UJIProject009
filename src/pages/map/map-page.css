@@ -1,0 +1,289 @@
+/* Public map page layout (unlayered: wins over the design system). */
+
+/* #app is a flex item without a definite height: anchor the app shell to its box instead. */
+.sb-page--app > #app {
+  position: relative;
+}
+
+#map-app.sb-app {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+
+.mp-panel {
+  width: 360px;
+  max-height: calc(100% - 2 * var(--sb-map-inset, 16px));
+}
+
+.mp-search,
+.mp-chips {
+  flex: none;
+}
+
+.mp-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px 8px;
+}
+
+.mp-search .sb-input-wrap {
+  flex: 1 1 auto;
+}
+
+.mp-search .sb-input {
+  min-height: 42px;
+  border-radius: var(--sb-radius-md, 12px);
+  box-shadow: none;
+}
+
+.mp-panel__toggle {
+  display: none;
+}
+
+.mp-chips {
+  padding: 0 10px 10px;
+  border-bottom: 1px solid var(--sb-color-border-subtle, #efe9df);
+}
+
+.mp-panel__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mp-results__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: var(--sb-text-xs, 0.75rem);
+  font-weight: 600;
+  color: var(--sb-color-text-muted, #5c6873);
+}
+
+.mp-results {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 6px 6px;
+}
+
+.mp-results > li + li {
+  border-top: 1px solid var(--sb-color-border-subtle, #efe9df);
+}
+
+.mp-result {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 8px;
+  border-radius: var(--sb-radius-md, 12px);
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.mp-result:hover {
+  background: var(--sb-color-surface-hover, #faf6f0);
+}
+
+.mp-result.is-selected {
+  background: var(--sb-color-primary-soft, #e3f1f4);
+}
+
+.mp-result:focus-visible {
+  outline-offset: -2px;
+}
+
+.mp-result .sb-poi-card--compact {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mp-result__dist {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sb-color-text-muted, #5c6873);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Legend: bottom-right, above the "Add your place" button (the results panel owns the left side) */
+.mp-legend.sb-map-panel--bottom-left {
+  left: auto;
+  right: var(--sb-map-inset, 16px);
+  bottom: calc(var(--sb-map-inset, 16px) + 92px);
+}
+
+.mp-legend {
+  width: auto;
+  min-width: 190px;
+  padding: 4px;
+}
+
+.mp-legend__toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--sb-radius-sm, 8px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sb-color-text-muted, #5c6873);
+}
+
+.mp-legend__toggle > span {
+  flex: 1 1 auto;
+}
+
+.mp-legend__chevron {
+  transition: transform 200ms ease;
+}
+
+.mp-legend.is-collapsed .mp-legend__chevron {
+  transform: rotate(180deg);
+}
+
+.mp-legend.is-collapsed .mp-legend__list {
+  display: none;
+}
+
+.mp-legend__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 2px 8px 6px;
+  list-style: none;
+}
+
+.mp-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mp-legend__item > img {
+  width: 24px;
+  height: 30px;
+}
+
+.mp-legend__count {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 11px;
+  color: var(--sb-color-text-muted, #5c6873);
+  font-variant-numeric: tabular-nums;
+}
+
+/* CTA */
+.mp-cta {
+  position: absolute;
+  right: var(--sb-map-inset, 16px);
+  bottom: calc(var(--sb-map-inset, 16px) + 30px);
+  z-index: var(--sb-z-panel, 20);
+}
+
+/* Sheet (mobile only) */
+.mp-sheet {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sb-app {
+    --sb-map-inset: 10px;
+  }
+
+  .mp-panel {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100% - 20px);
+  }
+
+  .mp-panel__toggle {
+    display: inline-grid;
+  }
+
+  .mp-panel.is-collapsed .mp-panel__body {
+    display: none;
+  }
+
+  .mp-panel .mp-panel__body {
+    max-height: 48vh;
+  }
+
+  .mp-legend {
+    display: none;
+  }
+
+  /* Map controls below the search panel */
+  .sb-app .maplibregl-ctrl-top-right {
+    top: 180px;
+  }
+
+  .sb-app.has-panel-open .maplibregl-ctrl-top-right {
+    display: none;
+  }
+
+  .mp-cta {
+    bottom: calc(var(--sb-map-inset, 10px) + 34px);
+    right: 10px;
+  }
+
+  .mp-cta > span {
+    display: none;
+  }
+
+  .mp-cta {
+    width: 48px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .mp-sheet {
+    display: flex;
+  }
+
+  .sb-app.has-sheet .mp-cta,
+  .sb-app.has-sheet .maplibregl-ctrl-bottom-left,
+  .sb-app.has-sheet .maplibregl-ctrl-bottom-right {
+    display: none;
+  }
+
+  .mp-sheet .sb-poi-card--sheet {
+    max-height: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .mp-panel.is-collapsed .mp-panel__body {
+    display: flex;
+  }
+}
+
+/* Fade the right edge of the scrolling chip row so people see there are more categories. */
+.mp-chips.sb-chip-set--scroll {
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 36px), transparent);
+  padding-right: 28px;
+}
+
+/* Keep the legend clear of the map controls on laptop-height screens: its list scrolls instead. */
+.mp-legend__list {
+  max-height: max(120px, calc(100vh - 640px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

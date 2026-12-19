@@ -1,0 +1,123 @@
+{
+  "$comment": "ArcGIS Online hosted feature layer definition for Salam Baghdad (docs/ARCHITECTURE.md §4, docs/ARCGIS_SETUP.md). Field names are identical in the GeoJSON seed and in src/data/mapping.ts. Used by arcgis/setup_arcgis.py.",
+  "service": {
+    "name": "Baghdad_POI",
+    "serviceDescription": "Touristic points of interest in Baghdad (OpenStreetMap + community submissions). Salam Baghdad.",
+    "hasStaticData": false,
+    "maxRecordCount": 2000,
+    "supportedQueryFormats": "JSON, geoJSON, PBF",
+    "capabilities": "Query,Create,Update,Delete,Editing",
+    "allowGeometryUpdates": true,
+    "units": "esriMeters",
+    "xssPreventionInfo": { "xssPreventionEnabled": true, "xssPreventionRule": "InputOnly", "xssInputRule": "rejectInvalid" },
+    "spatialReference": { "wkid": 102100, "latestWkid": 3857 },
+    "initialExtent": { "xmin": 4922000, "ymin": 3920000, "xmax": 4963000, "ymax": 3957000, "spatialReference": { "wkid": 102100, "latestWkid": 3857 } }
+  },
+  "layer": {
+    "name": "Baghdad_POI",
+    "type": "Feature Layer",
+    "displayField": "name",
+    "description": "One row per place. status = pending | approved | rejected; only approved rows are public.",
+    "copyrightText": "Places © OpenStreetMap contributors (ODbL 1.0) and Salam Baghdad community",
+    "geometryType": "esriGeometryPoint",
+    "objectIdField": "OBJECTID",
+    "globalIdField": "GlobalID",
+    "hasAttachments": true,
+    "hasM": false,
+    "hasZ": false,
+    "allowGeometryUpdates": true,
+    "capabilities": "Query,Create,Update,Delete,Editing",
+    "editFieldsInfo": { "creationDateField": "CreationDate", "creatorField": "Creator", "editDateField": "EditDate", "editorField": "Editor" },
+    "extent": { "xmin": 4922000, "ymin": 3920000, "xmax": 4963000, "ymax": 3957000, "spatialReference": { "wkid": 102100, "latestWkid": 3857 } },
+    "drawingInfo": {
+      "renderer": {
+        "type": "uniqueValue",
+        "field1": "category",
+        "defaultSymbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [99, 110, 122, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } },
+        "uniqueValueInfos": [
+          { "value": "hotel", "label": "Hotel", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [28, 109, 208, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "hostel", "label": "Hostel & Guesthouse", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [37, 64, 155, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "cafe", "label": "Café & Tea House", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [135, 86, 49, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "restaurant", "label": "Restaurant", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [224, 86, 27, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "museum", "label": "Museum & Gallery", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [129, 53, 203, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "heritage", "label": "Heritage Site", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [168, 119, 8, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "religious", "label": "Mosque & Shrine", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [0, 121, 110, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "park", "label": "Park & Garden", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [58, 148, 65, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "shopping", "label": "Market & Shop", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [201, 40, 92, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "attraction", "label": "Attraction", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [201, 58, 168, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } },
+          { "value": "other", "label": "Other", "symbol": { "type": "esriSMS", "style": "esriSMSCircle", "color": [99, 110, 122, 255], "size": 9, "outline": { "color": [255, 255, 255, 255], "width": 1.5 } } }
+        ]
+      }
+    },
+    "fields": [
+      { "name": "OBJECTID", "type": "esriFieldTypeOID", "alias": "OBJECTID", "nullable": false, "editable": false },
+      { "name": "GlobalID", "type": "esriFieldTypeGlobalID", "alias": "GlobalID", "nullable": false, "editable": false, "length": 38 },
+      { "name": "poi_id", "type": "esriFieldTypeString", "alias": "POI ID", "length": 40, "nullable": true, "editable": true },
+      { "name": "name", "type": "esriFieldTypeString", "alias": "Name", "length": 150, "nullable": false, "editable": true },
+      { "name": "name_ar", "type": "esriFieldTypeString", "alias": "Name (Arabic)", "length": 150, "nullable": true, "editable": true },
+      { "name": "category", "type": "esriFieldTypeString", "alias": "Category", "length": 20, "nullable": false, "editable": true, "defaultValue": "other",
+        "domain": { "type": "codedValue", "name": "poi_category", "codedValues": [
+          { "name": "Hotel", "code": "hotel" }, { "name": "Hostel & Guesthouse", "code": "hostel" }, { "name": "Café & Tea House", "code": "cafe" },
+          { "name": "Restaurant", "code": "restaurant" }, { "name": "Museum & Gallery", "code": "museum" }, { "name": "Heritage Site", "code": "heritage" },
+          { "name": "Mosque & Shrine", "code": "religious" }, { "name": "Park & Garden", "code": "park" }, { "name": "Market & Shop", "code": "shopping" },
+          { "name": "Attraction", "code": "attraction" }, { "name": "Other", "code": "other" } ] } },
+      { "name": "subcategory", "type": "esriFieldTypeString", "alias": "Type", "length": 80, "nullable": true, "editable": true },
+      { "name": "description", "type": "esriFieldTypeString", "alias": "Description", "length": 2000, "nullable": true, "editable": true },
+      { "name": "address", "type": "esriFieldTypeString", "alias": "Address", "length": 255, "nullable": true, "editable": true },
+      { "name": "district", "type": "esriFieldTypeString", "alias": "District", "length": 100, "nullable": true, "editable": true },
+      { "name": "phone", "type": "esriFieldTypeString", "alias": "Phone", "length": 50, "nullable": true, "editable": true },
+      { "name": "email", "type": "esriFieldTypeString", "alias": "Business e-mail", "length": 120, "nullable": true, "editable": true },
+      { "name": "website", "type": "esriFieldTypeString", "alias": "Website", "length": 255, "nullable": true, "editable": true },
+      { "name": "opening_hours", "type": "esriFieldTypeString", "alias": "Opening hours", "length": 255, "nullable": true, "editable": true },
+      { "name": "price_level", "type": "esriFieldTypeSmallInteger", "alias": "Price level", "nullable": true, "editable": true,
+        "domain": { "type": "codedValue", "name": "poi_price_level", "codedValues": [ { "name": "$", "code": 1 }, { "name": "$$", "code": 2 }, { "name": "$$$", "code": 3 }, { "name": "$$$$", "code": 4 } ] } },
+      { "name": "stars", "type": "esriFieldTypeSmallInteger", "alias": "Hotel stars", "nullable": true, "editable": true,
+        "domain": { "type": "range", "name": "poi_stars", "range": [1, 5] } },
+      { "name": "wifi", "type": "esriFieldTypeString", "alias": "Wi-Fi", "length": 10, "nullable": true, "editable": true,
+        "domain": { "type": "codedValue", "name": "yes_no_unknown", "codedValues": [ { "name": "Yes", "code": "yes" }, { "name": "No", "code": "no" }, { "name": "Unknown", "code": "unknown" } ] } },
+      { "name": "wheelchair", "type": "esriFieldTypeString", "alias": "Wheelchair access", "length": 10, "nullable": true, "editable": true,
+        "domain": { "type": "codedValue", "name": "wheelchair", "codedValues": [ { "name": "Yes", "code": "yes" }, { "name": "Limited", "code": "limited" }, { "name": "No", "code": "no" }, { "name": "Unknown", "code": "unknown" } ] } },
+      { "name": "image_url", "type": "esriFieldTypeString", "alias": "Photo URL", "length": 500, "nullable": true, "editable": true },
+      { "name": "image_credit", "type": "esriFieldTypeString", "alias": "Photo credit", "length": 255, "nullable": true, "editable": true },
+      { "name": "wikipedia_url", "type": "esriFieldTypeString", "alias": "Wikipedia", "length": 255, "nullable": true, "editable": true },
+      { "name": "source", "type": "esriFieldTypeString", "alias": "Source", "length": 10, "nullable": true, "editable": true, "defaultValue": "form",
+        "domain": { "type": "codedValue", "name": "poi_source", "codedValues": [ { "name": "OpenStreetMap", "code": "osm" }, { "name": "Community form", "code": "form" }, { "name": "Curated", "code": "manual" } ] } },
+      { "name": "osm_id", "type": "esriFieldTypeString", "alias": "OSM ID", "length": 30, "nullable": true, "editable": true },
+      { "name": "status", "type": "esriFieldTypeString", "alias": "Review status", "length": 10, "nullable": true, "editable": true, "defaultValue": "pending",
+        "domain": { "type": "codedValue", "name": "poi_status", "codedValues": [ { "name": "Pending review", "code": "pending" }, { "name": "Approved (public)", "code": "approved" }, { "name": "Rejected", "code": "rejected" } ] } },
+      { "name": "submitted_at", "type": "esriFieldTypeDate", "alias": "Submitted at", "nullable": true, "editable": true, "length": 8 },
+      { "name": "reviewed_at", "type": "esriFieldTypeDate", "alias": "Reviewed at", "nullable": true, "editable": true, "length": 8 },
+      { "name": "reviewed_by", "type": "esriFieldTypeString", "alias": "Reviewed by", "length": 100, "nullable": true, "editable": true },
+      { "name": "review_note", "type": "esriFieldTypeString", "alias": "Review note (private)", "length": 1000, "nullable": true, "editable": true },
+      { "name": "submitter_name", "type": "esriFieldTypeString", "alias": "Submitted by (private)", "length": 100, "nullable": true, "editable": true },
+      { "name": "submitter_email", "type": "esriFieldTypeString", "alias": "Submitter e-mail (private)", "length": 120, "nullable": true, "editable": true },
+      { "name": "submitter_phone", "type": "esriFieldTypeString", "alias": "Submitter phone (private)", "length": 50, "nullable": true, "editable": true },
+      { "name": "submitter_role", "type": "esriFieldTypeString", "alias": "Relationship to place (private)", "length": 20, "nullable": true, "editable": true,
+        "domain": { "type": "codedValue", "name": "submitter_role", "codedValues": [ { "name": "Owner", "code": "owner" }, { "name": "Manager", "code": "manager" }, { "name": "Employee", "code": "employee" }, { "name": "Visitor", "code": "visitor" }, { "name": "Other", "code": "other" } ] } },
+      { "name": "consent", "type": "esriFieldTypeSmallInteger", "alias": "Consent given (private)", "nullable": true, "editable": true,
+        "domain": { "type": "codedValue", "name": "yes_no", "codedValues": [ { "name": "No", "code": 0 }, { "name": "Yes", "code": 1 } ] } }
+    ],
+    "templates": [
+      { "name": "New place", "description": "A new place proposed through the form", "drawingTool": "esriFeatureEditToolPoint",
+        "prototype": { "attributes": { "category": "other", "source": "form", "status": "pending" } } }
+    ]
+  },
+  "views": {
+    "public": {
+      "name": "Baghdad_POI_public",
+      "description": "Public read-only view: approved places only, private fields hidden. Used by the touristic app and the hub (ARCGIS_PUBLIC_LAYER_URL).",
+      "capabilities": "Query",
+      "viewDefinitionQuery": "status = 'approved'",
+      "sharing": "everyone",
+      "hiddenFields": ["reviewed_by", "review_note", "submitter_name", "submitter_email", "submitter_phone", "submitter_role", "consent", "Creator", "Editor"]
+    },
+    "submit": {
+      "name": "Baghdad_POI_submit",
+      "description": "Public add-only view used by the submission form (ARCGIS_SUBMIT_LAYER_URL). status and review/enrichment fields are hidden so anonymous users cannot self-approve; new rows get the default status 'pending'.",
+      "capabilities": "Create,Editing,Uploads",
+      "viewDefinitionQuery": null,
+      "sharing": "everyone",
+      "hiddenFields": ["status", "reviewed_at", "reviewed_by", "review_note", "image_url", "image_credit", "wikipedia_url", "osm_id", "Creator", "Editor", "CreationDate", "EditDate"]
+    }
+  }
+}

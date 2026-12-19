@@ -1,0 +1,13 @@
+/*
+ * Salam Baghdad design system — import this once per page:  import '../../styles/index.css';
+ * Guide: docs/DESIGN_SYSTEM.md
+ */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components-actions.css';
+@import './components-content.css';
+@import './components-forms.css';
+@import './components-overlays.css';
+@import './components-nav.css';

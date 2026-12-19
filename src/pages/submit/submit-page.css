@@ -1,0 +1,39 @@
+.sp-hero {
+  background: linear-gradient(180deg, var(--sb-color-surface-2, #f4eee5) 0%, var(--sb-color-bg, #fbf8f3) 100%);
+}
+
+.sp-hero .sb-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-space-4, 16px);
+  padding-bottom: 72px;
+}
+
+.sp-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sb-text-sm, 0.875rem);
+  color: var(--sb-color-text-muted, #5c6873);
+}
+
+.sp-perks > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-perks .icon {
+  color: var(--sb-color-primary, #0e5a73);
+}
+
+.sp-card {
+  margin-top: -56px;
+}
+
+.sp-card > .sb-card__body {
+  padding: clamp(20px, 2vw + 12px, 36px);
+}

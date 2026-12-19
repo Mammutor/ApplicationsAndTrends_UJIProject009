@@ -1,0 +1,359 @@
+/*
+ * Salam Baghdad: reset and base element styles.
+ * Everything is inside cascade layers, so page CSS (unlayered) always wins without
+ * specificity fights. Layer order: reset, tokens, base, layout, components, utilities, motion.
+ */
+@layer sb.reset, sb.tokens, sb.base, sb.layout, sb.components, sb.utilities, sb.motion;
+
+/* ------------------------------------------------------------------ Modern reset */
+@layer sb.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    tab-size: 4;
+    /* Anchor targets are not hidden under the sticky header */
+    scroll-padding-top: calc(var(--sb-header-h, 68px) + 12px);
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  img,
+  picture,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  input,
+  button,
+  textarea,
+  select,
+  optgroup {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: inherit;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  ul[role='list'],
+  ol[role='list'] {
+    list-style: none;
+    padding: 0;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  p,
+  li,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  /* The hidden attribute always wins, even over display:flex components */
+  [hidden]:not([hidden='until-found']) {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ Base typography */
+@layer sb.base {
+  html {
+    color-scheme: light;
+    background-color: var(--sb-color-bg, #fbf8f3);
+  }
+
+  body {
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-md, 1rem);
+    line-height: var(--sb-leading-normal, 1.5);
+    font-weight: var(--sb-weight-regular, 400);
+    color: var(--sb-color-text, #18232d);
+    background-color: var(--sb-color-bg, #fbf8f3);
+    font-optical-sizing: auto;
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: var(--sb-weight-heading, 650);
+    line-height: var(--sb-leading-tight, 1.12);
+    letter-spacing: var(--sb-tracking-tight, -0.015em);
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--sb-text-3xl);
+  }
+
+  h2 {
+    font-size: var(--sb-text-2xl, 1.5rem);
+  }
+
+  h3 {
+    font-size: var(--sb-text-xl, 1.25rem);
+    line-height: var(--sb-leading-snug, 1.3);
+  }
+
+  h4 {
+    font-size: var(--sb-text-lg, 1.125rem);
+    line-height: var(--sb-leading-snug, 1.3);
+  }
+
+  h5,
+  h6 {
+    font-size: var(--sb-text-md, 1rem);
+    line-height: var(--sb-leading-snug, 1.3);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  strong,
+  b {
+    font-weight: var(--sb-weight-semibold, 600);
+  }
+
+  small {
+    font-size: var(--sb-text-sm, 0.875rem);
+  }
+
+  a {
+    color: var(--sb-color-primary, #0e5a73);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: var(--sb-transition-colors), text-decoration-color var(--sb-duration-fast, 120ms) ease;
+  }
+
+  a:hover {
+    color: var(--sb-color-primary-strong, #0a4357);
+    text-decoration-color: currentColor;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--sb-font-mono);
+    font-size: 0.9em;
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--sb-radius-xs, 4px);
+    background: var(--sb-color-surface-2, #f4eee5);
+  }
+
+  kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0.05em 0.45em;
+    border: 1px solid var(--sb-color-border, #e6ded2);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--sb-color-surface, #fff);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-xs, 0.75rem);
+    font-weight: var(--sb-weight-semibold, 600);
+    line-height: 1.5;
+    text-align: center;
+    color: var(--sb-color-text-muted, #5c6873);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--sb-color-border, #e6ded2);
+  }
+
+  ::placeholder {
+    color: var(--sb-color-text-subtle, #66707b);
+    opacity: 1;
+  }
+
+  ::selection {
+    background-color: var(--sb-color-selection, #f1dfae);
+    color: var(--sb-color-text, #18232d);
+  }
+
+  /* Visible focus for keyboard users, invisible for mouse/touch */
+  :focus-visible {
+    outline: var(--sb-focus-ring-width, 2px) solid var(--sb-color-focus, #0f6e8c);
+    outline-offset: var(--sb-focus-ring-offset, 2px);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Dark contexts flip the focus color to gold (add .sb-on-dark to any dark container) */
+  .sb-on-dark {
+    --sb-color-focus: var(--sb-color-focus-on-dark, #f2c14e);
+  }
+
+  /* Arabic: Noto Kufi (set in fonts.css), roomier lines, never letter-spaced or case-transformed
+     (letter-spacing breaks the joins of the cursive script). */
+  :lang(ar),
+  [dir='rtl'] {
+    letter-spacing: 0;
+    text-transform: none;
+    font-feature-settings: normal;
+  }
+
+  p:lang(ar),
+  li:lang(ar),
+  blockquote:lang(ar),
+  .sb-arabic-block {
+    line-height: var(--sb-leading-arabic, 1.85);
+  }
+
+  /* Inline Arabic next to Latin text: isolate direction so punctuation does not jump around */
+  bdi,
+  [dir='rtl']:where(span, small, strong, b, em, a) {
+    unicode-bidi: isolate;
+  }
+
+  /* Screen-reader-only text (keeps it in the accessibility tree) */
+  .sr-only,
+  .sb-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /* Skip link: visible only when focused */
+  .sb-skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: var(--sb-z-tooltip, 400);
+    padding: 10px 16px;
+    border-radius: var(--sb-radius-pill, 999px);
+    background: var(--sb-color-ink, #0d2230);
+    color: var(--sb-color-on-ink, #f4efe7);
+    font-weight: var(--sb-weight-semibold, 600);
+    text-decoration: none;
+    box-shadow: var(--sb-shadow-lg);
+    transform: translateY(calc(-100% - 16px));
+  }
+
+  .sb-skip-link:focus,
+  .sb-skip-link:focus-visible {
+    transform: none;
+    color: var(--sb-color-on-ink, #f4efe7);
+    outline-color: var(--sb-color-focus-on-dark, #f2c14e);
+  }
+
+  /* Icons from src/lib/icons.ts: inline SVG aligned with the text baseline */
+  .icon {
+    display: inline-block;
+    vertical-align: -0.15em;
+  }
+
+  /* Smooth in-page anchor scrolling (motion-safe only) */
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Windows High Contrast / forced colors: keep custom controls and focus visible */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ Reduced motion
+ * Last layer: its !important declarations beat normal declarations everywhere (layered or
+ * not). Essential motion (spinners) re-enables itself with !important in sb.components,
+ * which wins because important declarations in earlier layers take precedence.
+ */
+@layer sb.motion {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

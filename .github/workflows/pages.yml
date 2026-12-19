@@ -1,0 +1,76 @@
+# Build the static site and publish it to GitHub Pages:
+#   https://<owner>.github.io/<repo>/
+#
+# One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+#
+# Configuration: config.js is generated here (same script as the Docker image). Every key can be
+# overridden with a repository variable of the same name (Settings → Secrets and variables →
+# Actions → Variables); the defaults below point at the project's ArcGIS Online layers.
+# These values end up in the public config.js, so never put anything secret here.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BASE_PATH: /${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+
+      - name: Write config.js
+        env:
+          APP_CONFIG_PATH: dist/config.js
+          DATA_MODE: ${{ vars.DATA_MODE || 'arcgis' }}
+          ARCGIS_PORTAL_URL: ${{ vars.ARCGIS_PORTAL_URL || 'https://www.arcgis.com/sharing/rest' }}
+          ARCGIS_CLIENT_ID: ${{ vars.ARCGIS_CLIENT_ID }}
+          ARCGIS_POI_LAYER_URL: ${{ vars.ARCGIS_POI_LAYER_URL || 'https://services1.arcgis.com/k8WRSCmxGgCwZufI/arcgis/rest/services/Baghdad_POI/FeatureServer/0' }}
+          ARCGIS_PUBLIC_LAYER_URL: ${{ vars.ARCGIS_PUBLIC_LAYER_URL || 'https://services1.arcgis.com/k8WRSCmxGgCwZufI/arcgis/rest/services/Baghdad_POI_public/FeatureServer/0' }}
+          ARCGIS_SUBMIT_LAYER_URL: ${{ vars.ARCGIS_SUBMIT_LAYER_URL || 'https://services1.arcgis.com/k8WRSCmxGgCwZufI/arcgis/rest/services/Baghdad_POI_submit_42c01/FeatureServer/0' }}
+          ARCGIS_API_KEY: ${{ vars.ARCGIS_API_KEY }}
+          SURVEY123_URL: ${{ vars.SURVEY123_URL }}
+          MANAGER_DEMO_PASSCODE: ${{ vars.MANAGER_DEMO_PASSCODE }}
+          DEFAULT_BASEMAP: ${{ vars.DEFAULT_BASEMAP || 'light' }}
+          REFRESH_INTERVAL_SEC: ${{ vars.REFRESH_INTERVAL_SEC || '120' }}
+        run: sh docker/40-app-config.sh
+
+      # public/404.html is copied verbatim (not processed by Vite), so prefix its root links.
+      - name: Fix 404 page links
+        run: sed -i -E "s#(href|src)=\"/#\1=\"${BASE_PATH}#g" dist/404.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

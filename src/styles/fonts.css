@@ -1,0 +1,33 @@
+/*
+ * Salam Baghdad: self-hosted web fonts (Fontsource, SIL Open Font License 1.1).
+ * Nothing is loaded from Google Fonts or any other CDN.
+ *
+ * We use the weight-axis variable files (`wght.css`): one small woff2 per script subset covers
+ * every weight from 100 to 900. Each @font-face carries a unicode-range, so the browser only
+ * downloads a subset when a page renders a glyph from it. Fraunces (display) is fetched only
+ * on pages that use display headings, and the Arabic subset of Noto Kufi only when Arabic text
+ * is on screen.
+ *
+ *   Inter Variable             -> UI and body text          (--sb-font-sans)
+ *   Fraunces Variable          -> display headings (hub)    (--sb-font-display)
+ *   Noto Kufi Arabic Variable  -> Arabic names and text     (--sb-font-arabic)
+ *
+ * Fraunces italic is declared too (used for <em> inside display headings). It costs nothing
+ * unless a page actually renders italic Fraunces.
+ */
+@layer sb.reset, sb.tokens, sb.base, sb.layout, sb.components, sb.utilities, sb.motion;
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/noto-kufi-arabic/wght.css';
+
+/*
+ * Arabic: any element in Arabic (lang="ar" or inside it) or right-to-left text uses Noto Kufi
+ * Arabic. Typographic tweaks (line height, no letter-spacing) live in base.css.
+ */
+@layer sb.base {
+  :lang(ar),
+  [dir='rtl'] {
+    font-family: var(--sb-font-arabic);
+  }
+}

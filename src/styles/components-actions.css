@@ -1,0 +1,718 @@
+/*
+ * Salam Baghdad: actions and labels.
+ *   .sb-btn (+ --primary --secondary --ghost --danger --success --accent --inverse --glass,
+ *            --sm --lg --icon --block, .is-loading / [aria-busy=true])
+ *   .sb-chip (+ toggle via aria-pressed, --category with --cat-color, __icon __count __remove)
+ *   .sb-badge (+ status, visibility, source, new, demo), .sb-dot, .sb-cat-icon, .sb-stars, .sb-price
+ */
+@layer sb.reset, sb.tokens, sb.base, sb.layout, sb.components, sb.utilities, sb.motion;
+
+@layer sb.components {
+  /* ================================================================ Buttons
+     Variants only change the --sb-btn-* properties, so pages can theme a button
+     with custom properties instead of overriding rules. */
+  .sb-btn {
+    --sb-btn-bg: var(--sb-color-surface, #fff);
+    --sb-btn-fg: var(--sb-color-text, #18232d);
+    --sb-btn-border: color-mix(in srgb, var(--sb-color-border-strong, #978b7c) 55%, var(--sb-color-surface, #fff));
+    --sb-btn-bg-hover: var(--sb-color-surface-2, #f4eee5);
+    --sb-btn-border-hover: var(--sb-color-border-strong, #978b7c);
+    --sb-btn-shadow: var(--sb-shadow-sm);
+    --sb-btn-h: var(--sb-control-h-md, 44px);
+    --sb-btn-px: 20px;
+    --sb-btn-icon: 18px;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--sb-btn-h);
+    padding: 0 var(--sb-btn-px);
+    border: 1px solid var(--sb-btn-border);
+    border-radius: var(--sb-radius-pill, 999px);
+    background: var(--sb-btn-bg);
+    color: var(--sb-btn-fg);
+    box-shadow: var(--sb-btn-shadow);
+    font-family: var(--sb-font-sans);
+    font-size: var(--sb-text-ui, 0.9375rem);
+    font-weight: var(--sb-weight-semibold, 600);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: var(--sb-transition-colors), transform var(--sb-duration-fast, 120ms) var(--sb-ease-out);
+  }
+
+  .sb-btn:hover {
+    background: var(--sb-btn-bg-hover);
+    border-color: var(--sb-btn-border-hover);
+    color: var(--sb-btn-fg);
+    text-decoration: none;
+  }
+
+  .sb-btn:active {
+    transform: translateY(1px);
+  }
+
+  .sb-btn > .icon {
+    width: var(--sb-btn-icon);
+    height: var(--sb-btn-icon);
+    vertical-align: 0;
+  }
+
+  .sb-btn[aria-pressed='true'],
+  .sb-btn[aria-current='page'] {
+    --sb-btn-bg: var(--sb-color-primary-soft, #e3f1f4);
+    --sb-btn-bg-hover: var(--sb-color-primary-soft, #e3f1f4);
+    --sb-btn-fg: var(--sb-color-primary-strong, #0a4357);
+    --sb-btn-border: var(--sb-color-primary-tint, #c4e1e8);
+    --sb-btn-border-hover: var(--sb-color-primary, #0e5a73);
+  }
+
+  .sb-btn:disabled,
+  .sb-btn[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  a.sb-btn[aria-disabled='true'] {
+    pointer-events: none;
+  }
+
+  .sb-btn--primary {
+    --sb-btn-bg: var(--sb-color-primary, #0e5a73);
+    --sb-btn-fg: var(--sb-color-text-inverse, #fff);
+    --sb-btn-border: transparent;
+    --sb-btn-bg-hover: var(--sb-color-primary-hover, #0c4f65);
+    --sb-btn-border-hover: transparent;
+    --sb-btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--sb-shadow-primary);
+  }
+
+  .sb-btn--primary[aria-current='page'] {
+    --sb-btn-bg: var(--sb-color-primary-strong, #0a4357);
+    --sb-btn-fg: var(--sb-color-text-inverse, #fff);
+    --sb-btn-border: transparent;
+    --sb-btn-bg-hover: var(--sb-color-primary-strong, #0a4357);
+  }
+
+  .sb-btn--secondary {
+    /* the defaults */
+  }
+
+  .sb-btn--ghost {
+    --sb-btn-bg: transparent;
+    --sb-btn-fg: var(--sb-color-primary, #0e5a73);
+    --sb-btn-border: transparent;
+    --sb-btn-bg-hover: var(--sb-color-primary-soft, #e3f1f4);
+    --sb-btn-border-hover: transparent;
+    --sb-btn-shadow: none;
+  }
+
+  .sb-btn--ghost.sb-btn--neutral {
+    --sb-btn-fg: var(--sb-color-text, #18232d);
+    --sb-btn-bg-hover: var(--sb-color-surface-2, #f4eee5);
+  }
+
+  .sb-btn--danger {
+    --sb-btn-bg: var(--sb-color-danger, #c93a3a);
+    --sb-btn-fg: var(--sb-color-text-inverse, #fff);
+    --sb-btn-border: transparent;
+    --sb-btn-bg-hover: var(--sb-color-danger-strong, #ae2f2f);
+    --sb-btn-border-hover: transparent;
+    --sb-btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(120 20 20 / 0.25), 0 6px 16px -8px rgb(150 30 30 / 0.5);
+  }
+
+  .sb-btn--danger-outline {
+    --sb-btn-fg: var(--sb-color-danger-text, #a8282a);
+    --sb-btn-border: color-mix(in srgb, var(--sb-color-danger, #c93a3a) 45%, var(--sb-color-surface, #fff));
+    --sb-btn-bg-hover: var(--sb-color-danger-soft, #fbe7e5);
+    --sb-btn-border-hover: var(--sb-color-danger, #c93a3a);
+  }
+
+  .sb-btn--success {
+    --sb-btn-bg: var(--sb-color-success-strong, #177a44);
+    --sb-btn-fg: var(--sb-color-text-inverse, #fff);
+    --sb-btn-border: transparent;
+    --sb-btn-bg-hover: #12683a;
+    --sb-btn-border-hover: transparent;
+    --sb-btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(10 80 40 / 0.25), 0 6px 16px -8px rgb(10 90 45 / 0.5);
+  }
+
+  .sb-btn--accent {
+    --sb-btn-bg: var(--sb-color-accent, #c9971c);
+    --sb-btn-fg: var(--sb-color-ink, #0d2230);
+    --sb-btn-border: transparent;
+    --sb-btn-bg-hover: #d6a737;
+    --sb-btn-border-hover: transparent;
+    --sb-btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(110 80 10 / 0.25), 0 8px 18px -8px rgb(150 110 20 / 0.6);
+  }
+
+  /* On dark or photo backgrounds */
+  .sb-btn--inverse {
+    --sb-btn-bg: var(--sb-color-surface, #fff);
+    --sb-btn-fg: var(--sb-color-primary-strong, #0a4357);
+    --sb-btn-border: transparent;
+    --sb-btn-bg-hover: var(--sb-color-bg, #fbf8f3);
+    --sb-btn-border-hover: transparent;
+  }
+
+  .sb-btn--outline-inverse {
+    --sb-btn-bg: rgb(255 255 255 / 0.06);
+    --sb-btn-fg: var(--sb-color-on-ink, #f4efe7);
+    --sb-btn-border: rgb(255 255 255 / 0.45);
+    --sb-btn-bg-hover: rgb(255 255 255 / 0.14);
+    --sb-btn-border-hover: rgb(255 255 255 / 0.8);
+    --sb-btn-shadow: none;
+  }
+
+  /* Over the map: frosted glass */
+  .sb-btn--glass {
+    --sb-btn-bg: var(--sb-glass-bg-strong, rgb(255 255 255 / 0.92));
+    --sb-btn-border: var(--sb-glass-border, rgb(255 255 255 / 0.7));
+    --sb-btn-bg-hover: var(--sb-color-surface, #fff);
+    --sb-btn-border-hover: var(--sb-color-border, #e6ded2);
+    --sb-btn-shadow: var(--sb-glass-shadow);
+    backdrop-filter: blur(var(--sb-glass-blur, 16px)) saturate(1.5);
+    -webkit-backdrop-filter: blur(var(--sb-glass-blur, 16px)) saturate(1.5);
+  }
+
+  .sb-btn--sm {
+    --sb-btn-h: var(--sb-control-h-sm, 36px);
+    --sb-btn-px: 14px;
+    --sb-btn-icon: 16px;
+    gap: 6px;
+    font-size: var(--sb-text-sm, 0.875rem);
+  }
+
+  .sb-btn--lg {
+    --sb-btn-h: var(--sb-control-h-lg, 52px);
+    --sb-btn-px: 26px;
+    --sb-btn-icon: 20px;
+    gap: 10px;
+    font-size: var(--sb-text-md, 1rem);
+  }
+
+  .sb-btn--block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* Icon-only: always give it aria-label */
+  .sb-btn--icon {
+    --sb-btn-px: 0;
+    width: var(--sb-btn-h);
+    min-width: var(--sb-btn-h);
+  }
+
+  .sb-btn--icon > .icon {
+    --sb-btn-icon: 20px;
+  }
+
+  .sb-btn--icon.sb-btn--sm > .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Small buttons still get a 44px hit area on touch screens */
+  @media (pointer: coarse) {
+    .sb-btn--sm::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      min-height: 44px;
+    }
+  }
+
+  /* Loading: keeps the width, hides label and icon, shows a spinner in the label color */
+  .sb-btn.is-loading,
+  .sb-btn[aria-busy='true'] {
+    color: transparent !important;
+    pointer-events: none;
+    cursor: progress;
+  }
+
+  .sb-btn.is-loading > *,
+  .sb-btn[aria-busy='true'] > * {
+    visibility: hidden;
+  }
+
+  .sb-btn.is-loading::before,
+  .sb-btn[aria-busy='true']::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 2px solid var(--sb-btn-fg);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: sb-spin 0.7s linear infinite !important;
+    animation-duration: 0.7s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .sb-btn-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sb-space-2, 8px);
+  }
+
+  /* ================================================================ Chips
+     <button class="sb-chip" aria-pressed="false">Label</button>
+     <button class="sb-chip sb-chip--category" data-cat="cafe" aria-pressed="true">
+       <span class="sb-chip__icon">{icon}</span>Cafés<span class="sb-chip__count">24</span>
+     </button> */
+  .sb-chip {
+    --sb-chip-h: 36px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: var(--sb-chip-h);
+    padding: 0 14px;
+    border: 1px solid var(--sb-color-border, #e6ded2);
+    border-radius: var(--sb-radius-pill, 999px);
+    background: var(--sb-color-surface, #fff);
+    color: var(--sb-color-text, #18232d);
+    font-size: var(--sb-text-sm, 0.875rem);
+    font-weight: var(--sb-weight-medium, 500);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    vertical-align: middle;
+    -webkit-tap-highlight-color: transparent;
+    transition: var(--sb-transition-colors);
+  }
+
+  .sb-chip > .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--sb-color-text-muted, #5c6873);
+  }
+
+  :is(button, a, label).sb-chip {
+    cursor: pointer;
+  }
+
+  :is(button, a, label).sb-chip:hover {
+    border-color: color-mix(in srgb, var(--sb-color-border-strong, #978b7c) 60%, var(--sb-color-surface, #fff));
+    background: var(--sb-color-surface-hover, #faf6f0);
+    color: var(--sb-color-text, #18232d);
+  }
+
+  /* Pressed (toggle) state: tint + inset ring + semibold. Never color alone. */
+  .sb-chip[aria-pressed='true'],
+  .sb-chip[aria-checked='true'],
+  .sb-chip.is-active,
+  label.sb-chip:has(> input:checked) {
+    border-color: var(--sb-color-primary, #0e5a73);
+    background: var(--sb-color-primary-soft, #e3f1f4);
+    color: var(--sb-color-primary-strong, #0a4357);
+    font-weight: var(--sb-weight-semibold, 600);
+    box-shadow: inset 0 0 0 1px var(--sb-color-primary, #0e5a73);
+  }
+
+  .sb-chip[aria-pressed='true']:hover,
+  .sb-chip.is-active:hover {
+    background: color-mix(in srgb, var(--sb-color-primary, #0e5a73) 14%, var(--sb-color-surface, #fff));
+    border-color: var(--sb-color-primary, #0e5a73);
+  }
+
+  label.sb-chip > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  label.sb-chip:has(> input:focus-visible) {
+    outline: var(--sb-focus-ring-width, 2px) solid var(--sb-color-focus, #0f6e8c);
+    outline-offset: var(--sb-focus-ring-offset, 2px);
+  }
+
+  .sb-chip--sm {
+    --sb-chip-h: 28px;
+    gap: 5px;
+    padding: 0 10px;
+    font-size: var(--sb-text-xs, 0.75rem);
+  }
+
+  .sb-chip--sm > .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Category chip: colored icon disc, like the map pin */
+  .sb-chip--category {
+    padding-left: 5px;
+  }
+
+  .sb-chip--sm.sb-chip--category {
+    padding-left: 4px;
+  }
+
+  .sb-chip__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--cat-color, var(--sb-color-primary, #0e5a73));
+    color: #fff;
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12);
+  }
+
+  .sb-chip__icon > .icon {
+    width: 15px;
+    height: 15px;
+    vertical-align: 0;
+  }
+
+  .sb-chip--sm .sb-chip__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sb-chip--sm .sb-chip__icon > .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .sb-chip--category[aria-pressed='true'],
+  .sb-chip--category[aria-checked='true'],
+  .sb-chip--category.is-active,
+  label.sb-chip--category:has(> input:checked) {
+    border-color: var(--cat-color);
+    background: color-mix(in srgb, var(--cat-color) 11%, var(--sb-color-surface, #fff));
+    color: var(--sb-color-text, #18232d);
+    box-shadow: inset 0 0 0 1px var(--cat-color);
+  }
+
+  .sb-chip--category[aria-pressed='true']:hover,
+  .sb-chip--category.is-active:hover {
+    background: color-mix(in srgb, var(--cat-color) 17%, var(--sb-color-surface, #fff));
+    border-color: var(--cat-color);
+  }
+
+  /* When the chip set is filtered, unpressed chips can be dimmed by the page:
+     .sb-chip-set.is-filtering .sb-chip:not([aria-pressed='true']) */
+  .sb-chip-set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sb-space-2, 8px);
+  }
+
+  .sb-chip-set--scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding-block: 2px;
+  }
+
+  .sb-chip-set--scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sb-chip-set--scroll > * {
+    scroll-snap-align: start;
+    flex: none;
+  }
+
+  .sb-chip-set.is-filtering .sb-chip--category:not([aria-pressed='true']):not(:hover) .sb-chip__icon {
+    filter: saturate(0.35);
+    opacity: 0.75;
+  }
+
+  .sb-chip__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+    margin-right: -6px;
+    border-radius: var(--sb-radius-pill, 999px);
+    background: var(--sb-color-surface-2, #f4eee5);
+    color: var(--sb-color-text-muted, #5c6873);
+    font-size: var(--sb-text-xs, 0.75rem);
+    font-weight: var(--sb-weight-semibold, 600);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sb-chip[aria-pressed='true'] .sb-chip__count,
+  .sb-chip.is-active .sb-chip__count {
+    background: var(--sb-color-surface, #fff);
+    color: var(--sb-color-text, #18232d);
+  }
+
+  .sb-chip__remove {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-right: -8px;
+    border-radius: 50%;
+    color: var(--sb-color-text-muted, #5c6873);
+  }
+
+  .sb-chip__remove:hover {
+    background: var(--sb-color-surface-3, #ece4d7);
+    color: var(--sb-color-text, #18232d);
+  }
+
+  .sb-chip__remove > .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ================================================================ Badges */
+  .sb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px 0 8px;
+    border-radius: var(--sb-radius-pill, 999px);
+    background: var(--sb-color-surface-2, #f4eee5);
+    color: var(--sb-color-text-muted, #5c6873);
+    font-size: var(--sb-text-xs, 0.75rem);
+    font-weight: var(--sb-weight-semibold, 600);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    vertical-align: middle;
+    flex: none;
+  }
+
+  .sb-badge > .icon {
+    width: 14px;
+    height: 14px;
+    vertical-align: 0;
+  }
+
+  .sb-badge--no-icon {
+    padding: 0 10px;
+  }
+
+  .sb-badge--sm {
+    gap: 4px;
+    height: 20px;
+    padding: 0 7px 0 6px;
+    font-size: 0.6875rem;
+  }
+
+  .sb-badge--sm > .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .sb-badge--lg {
+    gap: 6px;
+    height: 30px;
+    padding: 0 13px 0 10px;
+    font-size: var(--sb-text-sm, 0.875rem);
+  }
+
+  .sb-badge--lg > .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sb-badge--outline {
+    background: var(--sb-color-surface, #fff);
+    box-shadow: inset 0 0 0 1px var(--sb-color-border, #e6ded2);
+  }
+
+  /* Review status. Icon + text + color, so color is never the only signal */
+  .sb-badge--pending {
+    background: var(--sb-color-warning-soft, #fcf0d8);
+    color: var(--sb-color-warning-text, #8a5300);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-pending, #b86e00) 22%, transparent);
+  }
+
+  .sb-badge--approved,
+  .sb-badge--public {
+    background: var(--sb-color-success-soft, #e2f3e8);
+    color: var(--sb-color-success-text, #136b3b);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-approved, #1f9254) 22%, transparent);
+  }
+
+  .sb-badge--rejected {
+    background: var(--sb-color-danger-soft, #fbe7e5);
+    color: var(--sb-color-danger-text, #a8282a);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-rejected, #c93a3a) 22%, transparent);
+  }
+
+  .sb-badge--private {
+    background: var(--sb-color-surface-2, #f4eee5);
+    color: var(--sb-color-text, #18232d);
+    box-shadow: inset 0 0 0 1px var(--sb-color-border, #e6ded2);
+  }
+
+  .sb-badge--private > .icon {
+    color: var(--sb-color-text-muted, #5c6873);
+  }
+
+  /* Data source */
+  .sb-badge--osm {
+    background: #eef1f3;
+    color: #3d4954;
+  }
+
+  .sb-badge--community {
+    background: var(--sb-color-primary-soft, #e3f1f4);
+    color: var(--sb-color-primary-strong, #0a4357);
+  }
+
+  .sb-badge--curated {
+    background: var(--sb-color-accent-soft, #f8eed3);
+    color: var(--sb-color-accent-text, #80600f);
+  }
+
+  /* "New": gold leaf */
+  .sb-badge--new {
+    background: linear-gradient(135deg, #fbe7ae 0%, #f2cf74 100%);
+    color: #5e4206;
+    box-shadow: inset 0 0 0 1px rgb(168 122 18 / 0.28), 0 1px 2px rgb(120 85 10 / 0.18);
+  }
+
+  /* Demo-mode pill in the header */
+  .sb-badge--demo {
+    background: var(--sb-color-accent-soft, #f8eed3);
+    color: var(--sb-color-accent-text, #80600f);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sb-color-accent, #c9971c) 40%, transparent);
+  }
+
+  .sb-badge--info {
+    background: var(--sb-color-info-soft, #e4eefb);
+    color: var(--sb-color-info-text, #1556a8);
+  }
+
+  .sb-badge--solid {
+    background: var(--sb-color-primary, #0e5a73);
+    color: var(--sb-color-text-inverse, #fff);
+  }
+
+  /* Small status dot (legends, list meta). Pair it with a text label. */
+  .sb-dot {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--status-color, var(--cat-color, var(--sb-color-text-muted, #5c6873)));
+    vertical-align: 0.1em;
+  }
+
+  .sb-dot--live {
+    background: var(--sb-color-success, #1f9254);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--sb-color-success, #1f9254) 60%, transparent);
+    animation: sb-pulse 2s var(--sb-ease-out, ease-out) infinite;
+  }
+
+  /* ================================================================ Category icon (pin-like disc)
+     <span class="sb-cat-icon" data-cat="hotel">{icon('bed')}</span>
+     Same visual language as the map pins: category color + white Tabler glyph. */
+  .sb-cat-icon {
+    --sb-cat-icon-size: 32px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--sb-cat-icon-size);
+    height: var(--sb-cat-icon-size);
+    border-radius: 50%;
+    background: var(--cat-color, var(--sb-color-primary, #0e5a73));
+    color: #fff;
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.14), 0 1px 2px rgb(24 35 45 / 0.16);
+    vertical-align: middle;
+  }
+
+  .sb-cat-icon > .icon {
+    width: calc(var(--sb-cat-icon-size) * 0.56);
+    height: calc(var(--sb-cat-icon-size) * 0.56);
+    vertical-align: 0;
+  }
+
+  .sb-cat-icon--xs {
+    --sb-cat-icon-size: 20px;
+  }
+
+  .sb-cat-icon--sm {
+    --sb-cat-icon-size: 26px;
+  }
+
+  .sb-cat-icon--lg {
+    --sb-cat-icon-size: 40px;
+  }
+
+  .sb-cat-icon--xl {
+    --sb-cat-icon-size: 52px;
+  }
+
+  /* Rounded-square variant for list leads and tiles */
+  .sb-cat-icon--square {
+    border-radius: 30%;
+  }
+
+  /* Tinted variant: colored glyph on a soft tint (non-selected tiles) */
+  .sb-cat-icon--soft {
+    background: color-mix(in srgb, var(--cat-color, #0e5a73) 12%, var(--sb-color-surface, #fff));
+    color: var(--cat-color, #0e5a73);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat-color, #0e5a73) 18%, transparent);
+  }
+
+  /* ================================================================ Rating & price */
+  .sb-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    color: var(--sb-color-accent, #c9971c);
+    vertical-align: middle;
+  }
+
+  .sb-stars > .icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sb-stars > .icon.is-empty {
+    color: var(--sb-color-surface-3, #ece4d7);
+  }
+
+  .sb-price {
+    font-weight: var(--sb-weight-semibold, 600);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    color: var(--sb-color-text, #18232d);
+  }
+
+  .sb-price__rest {
+    color: var(--sb-color-border-strong, #978b7c);
+  }
+
+  @keyframes sb-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes sb-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--sb-color-success, #1f9254) 55%, transparent);
+    }
+
+    70%,
+    100% {
+      box-shadow: 0 0 0 7px transparent;
+    }
+  }
+}

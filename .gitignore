@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.vite/
+.env
+.env.local
+.env.*.local
+# Overpass / Wikipedia response cache used by scripts/osm (re-creatable)
+data/osm/cache/
+
+# Python venv for arcgis/setup_arcgis.py
+.venv-arcgis/
