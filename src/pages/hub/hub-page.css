@@ -27,8 +27,7 @@
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgb(251 248 243 / 0.96) 0%, rgb(251 248 243 / 0.88) 38%, rgb(251 248 243 / 0.35) 70%, rgb(251 248 243 / 0.1) 100%),
-    linear-gradient(180deg, rgb(251 248 243 / 0.4) 0%, transparent 30%, transparent 70%, rgb(251 248 243 / 0.9) 100%);
+    linear-gradient(90deg, rgb(250 250 248 / 0.97) 0%, rgb(250 250 248 / 0.92) 45%, rgb(250 250 248 / 0.4) 75%, rgb(250 250 248 / 0.15) 100%);
 }
 
 .hb-hero__inner {
@@ -56,11 +55,11 @@
   gap: 12px 32px;
   margin: 12px 0 0;
   padding: 18px 22px;
-  border-radius: var(--sb-radius-lg, 16px);
-  background: rgb(255 255 255 / 0.72);
-  border: 1px solid rgb(255 255 255 / 0.7);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--sb-shadow-md);
+  border-radius: 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--sb-color-border, #e4e2dc);
+  padding-inline: 0;
 }
 
 @media (min-width: 640px) {
@@ -70,20 +69,18 @@
 }
 
 .hb-hero__stats dt {
-  font-size: var(--sb-text-xs, 0.75rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: var(--sb-text-sm, 0.875rem);
+  font-weight: 400;
   color: var(--sb-color-text-muted, #5c6873);
 }
 
 .hb-hero__stats dd {
   margin: 2px 0 0;
   font-family: var(--sb-font-display);
-  font-size: 1.9rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--sb-color-primary-strong, #0a4357);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--sb-color-text, #18232d);
   font-variant-numeric: tabular-nums;
 }
 
@@ -93,7 +90,7 @@
 }
 
 .hb-why__media.is-fallback {
-  background: linear-gradient(135deg, var(--sb-color-primary-soft, #e3f1f4), var(--sb-color-accent-soft, #f8eed3));
+  background: var(--sb-color-surface-2, #f3f2ee);
 }
 
 /* ---------------------------------------------------------------- Story map */
@@ -205,10 +202,11 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--sb-color-ink, #0d2230);
-  color: var(--sb-color-accent-bright, #e8bc55);
-  font-family: var(--sb-font-display);
-  font-size: 0.85rem;
+  border: 1px solid var(--sb-color-border-strong, #8f8b84);
+  color: var(--sb-color-text, #18232d);
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .hb-chapter__title {
@@ -424,12 +422,12 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
-  background: var(--sb-color-accent, #c9971c);
-  color: var(--sb-color-ink, #0d2230);
-  font-family: var(--sb-font-display);
-  font-size: 1.3rem;
-  font-weight: 700;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  color: var(--sb-color-on-ink, #f4efe7);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------------------------------------------------------------- Join */

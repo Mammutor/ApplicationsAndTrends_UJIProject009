@@ -43,11 +43,8 @@
   display: grid;
   place-items: center;
   background:
-    radial-gradient(130% 100% at 0% 0%, rgb(255 255 255 / 0.28), transparent 55%),
-    radial-gradient(90% 80% at 100% 100%, rgb(0 0 0 / 0.22), transparent 60%),
-    repeating-linear-gradient(-45deg, transparent 0 18px, rgb(255 255 255 / 0.05) 18px 36px),
-    var(--cat-color);
-  color: rgb(255 255 255 / 0.92);
+    color-mix(in srgb, var(--cat-color) 12%, #f3f2ee);
+  color: var(--cat-color);
 }
 
 .sb-poi-card__art-glyph {
@@ -55,10 +52,9 @@
   place-items: center;
   width: 64px;
   height: 64px;
-  border-radius: 20px;
-  background: rgb(255 255 255 / 0.16);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
-  backdrop-filter: blur(4px);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat-color) 25%, transparent);
 }
 
 .sb-poi-card__photo {
@@ -117,13 +113,12 @@
   align-items: center;
   gap: 4px;
   padding: 3px 9px 3px 7px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #fbe7ae 0%, #f2cf74 100%);
+  border-radius: 4px;
+  background: #fff;
   color: #5e4206;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
-  box-shadow: 0 1px 2px rgb(120 85 10 / 0.25);
 }
 
 .sb-poi-card__close {

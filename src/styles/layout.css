@@ -118,7 +118,7 @@
 
   .sb-section--ink .sb-eyebrow,
   .sb-section--primary .sb-eyebrow {
-    color: var(--sb-color-accent-bright, #e8bc55);
+    color: var(--sb-color-on-ink-muted, #a8b7c1);
   }
 
   /* Subtle eight-point-star lattice (Abbasid geometric ornament) */
@@ -189,15 +189,14 @@
     line-height: 1.08;
   }
 
-  /* <em> inside display headings: Fraunces italic in gold, a signature accent */
+  /* <em> inside display headings: same face, quieter tone (no italic, no colour accent) */
   :is(.sb-display-1, .sb-display-2, .sb-display-3, .sb-section__title) em {
-    font-style: italic;
-    font-weight: 480;
-    color: var(--sb-color-accent-text, #80600f);
+    font-style: normal;
+    color: var(--sb-color-text-muted, #5c6873);
   }
 
   :is(.sb-section--ink, .sb-section--primary, .sb-on-dark) :is(.sb-display-1, .sb-display-2, .sb-display-3, .sb-section__title) em {
-    color: var(--sb-color-accent-bright, #e8bc55);
+    color: var(--sb-color-on-ink-muted, #a8b7c1);
   }
 
   .sb-h1 {
@@ -216,25 +215,23 @@
     font-size: var(--sb-text-lg, 1.125rem);
   }
 
-  /* Eyebrow: small uppercase kicker above titles, with a gold eight-point star */
+  /* Eyebrow: small, quiet kicker above titles */
   .sb-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 0.78rem;
-    font-weight: var(--sb-weight-bold, 700);
-    letter-spacing: var(--sb-tracking-caps, 0.14em);
-    text-transform: uppercase;
-    color: var(--sb-color-accent-text, #80600f);
+    gap: 8px;
+    font-size: var(--sb-text-sm, 0.875rem);
+    font-weight: var(--sb-weight-medium, 500);
+    letter-spacing: 0;
+    color: var(--sb-color-text-muted, #5c6873);
   }
 
   .sb-eyebrow::before {
     content: '';
     flex: none;
-    width: 12px;
-    height: 12px;
-    background: var(--sb-color-accent, #c9971c);
-    clip-path: polygon(50% 0%, 61.5% 22.3%, 85.4% 14.6%, 77.7% 38.5%, 100% 50%, 77.7% 61.5%, 85.4% 85.4%, 61.5% 77.7%, 50% 100%, 38.5% 77.7%, 14.6% 85.4%, 22.3% 61.5%, 0% 50%, 22.3% 38.5%, 14.6% 14.6%, 38.5% 22.3%);
+    width: 16px;
+    height: 1px;
+    background: currentColor;
   }
 
   .sb-eyebrow--plain::before {

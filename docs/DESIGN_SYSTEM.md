@@ -1,14 +1,16 @@
 # Design system
 
-Warm and trustworthy. The palette:
+Minimal and quiet: one typeface, flat surfaces, hairline borders, small radii and almost no
+shadow. The eight-point-star lattice (`.sb-section--pattern`) is the one ornament. The palette:
 - deep **Tigris teal** (`--sb-color-primary #0E5A73`), the primary colour;
 - **Kadhimiya gold** accents (`--sb-color-accent #C9971C`);
 - **Abbasid brick** terracotta (`--sb-color-terracotta`);
-- ivory and sand surfaces;
+- near-white and quiet sand surfaces;
 - ink-coloured text.
 
-Typography: Inter for the UI, Fraunces for display headings (`<em>` inside them turns gold
-italic), Noto Kufi Arabic for anything `lang="ar"` or `dir="rtl"`. Fonts are self-hosted.
+Typography: Inter for everything, display headings included (`<em>` inside them is set in the
+muted text colour, not italic), Noto Kufi Arabic for anything `lang="ar"` or `dir="rtl"`. Fonts are
+self-hosted. Avoid gradients, frosted glass and uppercase letter-spaced labels.
 
 Import once per page: `initPage()` from `src/ui` imports `src/styles/index.css`, applies the
 category colours and mounts the header and footer. All rules live in cascade layers, so a page's
@@ -20,7 +22,7 @@ own CSS always wins.
 |---|---|
 | Colours | `--sb-color-{primary,primary-strong,primary-soft,accent,accent-soft,terracotta,bg,surface,surface-2,border,text,text-muted,text-inverse,success,warning,danger,info}` + `-soft` / `-text` / `-strong` variants |
 | Category / status | `--cat-<id>`, `--status-<pending/approved/rejected>`, and `--cat-color` / `--status-color` hooks (`data-cat` / `data-status` attributes set them) |
-| Shape | `--sb-radius-{sm 8, md 12, lg 16, xl 24, pill}`, `--sb-shadow-{sm,md,lg,xl}` |
+| Shape | `--sb-radius-{xs 2, sm 4, md 6, lg 8, xl 10, pill}`, `--sb-shadow-{sm,md,lg,xl}` |
 | Spacing | `--sb-space-1…8` = 4, 8, 12, 16, 24, 32, 48, 64 px |
 | Layers | `--sb-z-{header 50, overlay 100, modal 200, toast 300}` |
 

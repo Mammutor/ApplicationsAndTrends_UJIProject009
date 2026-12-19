@@ -58,9 +58,7 @@
     z-index: var(--sb-z-header, 50);
     flex: none;
     border-bottom: 1px solid var(--sb-color-border, #e6ded2);
-    background: color-mix(in srgb, var(--sb-color-bg, #fbf8f3) 88%, transparent);
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    background: var(--sb-color-bg, #fafaf8);
   }
 
   .sb-header__inner {
@@ -310,11 +308,9 @@
 
   .sb-footer__title {
     margin-bottom: 14px;
-    font-size: var(--sb-text-xs, 0.75rem);
-    font-weight: var(--sb-weight-bold, 700);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--sb-color-accent-bright, #e8bc55);
+    font-size: var(--sb-text-sm, 0.875rem);
+    font-weight: var(--sb-weight-medium, 500);
+    color: var(--sb-color-on-ink-muted, #a8b7c1);
   }
 
   .sb-footer__list {

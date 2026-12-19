@@ -1,5 +1,5 @@
 .sp-hero {
-  background: linear-gradient(180deg, var(--sb-color-surface-2, #f4eee5) 0%, var(--sb-color-bg, #fbf8f3) 100%);
+  background: var(--sb-color-surface-2, #f3f2ee);
 }
 
 .sp-hero .sb-container {

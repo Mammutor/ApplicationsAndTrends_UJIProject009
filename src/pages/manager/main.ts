@@ -175,7 +175,7 @@ async function startConsole(session: ManagerSession): Promise<void> {
     drawer: qs<HTMLElement>('#mg-drawer'),
     scrim: qs<HTMLElement>('#mg-scrim'),
   };
-  qs('#mg-reset-demo', main.ownerDocument.body)?.addEventListener('click', async () => {
+  main.ownerDocument.body.querySelector('#mg-reset-demo')?.addEventListener('click', async () => {
     const { confirmed } = await confirmDialog({ title: 'Reset demo data?', message: 'All submissions, edits and status changes stored in this browser will be removed.', tone: 'danger', confirmLabel: 'Reset' });
     if (confirmed) {
       resetDemoData();

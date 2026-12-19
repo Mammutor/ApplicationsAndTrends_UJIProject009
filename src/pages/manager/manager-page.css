@@ -5,9 +5,7 @@
   place-items: center;
   min-height: calc(100vh - var(--sb-header-h-app, 56px));
   padding: var(--sb-space-6, 32px) var(--sb-gutter, 16px);
-  background:
-    radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, var(--sb-color-primary-soft, #e3f1f4) 80%, transparent), transparent 70%),
-    var(--sb-color-bg, #fbf8f3);
+  background: var(--sb-color-bg, #fafaf8);
 }
 
 .mg-signin__card {

@@ -221,10 +221,8 @@
 
 .sb-basemap__legend {
   margin-bottom: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--sb-color-text-muted, #5c6873);
 }
 

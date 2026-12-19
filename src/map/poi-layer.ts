@@ -189,11 +189,12 @@ export function addPoiLayer(map: MlMap, options: PoiLayerOptions): PoiLayer {
           source: SRC,
           filter: ['has', 'point_count'],
           paint: {
-            'circle-color': ['step', ['get', 'point_count'], '#1f7f98', CLUSTER_SMALL, primary, CLUSTER_LARGE, '#0a4357'],
-            'circle-radius': ['step', ['get', 'point_count'], 17, CLUSTER_SMALL, 21, CLUSTER_LARGE, 26],
-            'circle-stroke-width': 3,
-            'circle-stroke-color': 'rgba(255,255,255,0.9)',
-            'circle-opacity': 0.94,
+            // Minimal: white discs with a thin primary ring; size alone carries the count.
+            'circle-color': '#ffffff',
+            'circle-radius': ['step', ['get', 'point_count'], 14, CLUSTER_SMALL, 17, CLUSTER_LARGE, 21],
+            'circle-stroke-width': ['step', ['get', 'point_count'], 1.5, CLUSTER_LARGE, 2],
+            'circle-stroke-color': primary,
+            'circle-opacity': 1,
           },
         },
         {
@@ -204,11 +205,11 @@ export function addPoiLayer(map: MlMap, options: PoiLayerOptions): PoiLayer {
           layout: {
             'text-field': ['get', 'point_count_abbreviated'],
             'text-font': FONT_BOLD,
-            'text-size': ['step', ['get', 'point_count'], 13, CLUSTER_LARGE, 14],
+            'text-size': ['step', ['get', 'point_count'], 12, CLUSTER_LARGE, 13],
             'text-allow-overlap': true,
             'text-ignore-placement': true,
           },
-          paint: { 'text-color': '#ffffff' },
+          paint: { 'text-color': primary },
         },
       );
     }

@@ -26,8 +26,7 @@
     /* ---------------------------------------------------------------- Typography */
     --sb-font-sans: 'Inter Variable', 'Inter', 'Noto Kufi Arabic Variable', ui-sans-serif, system-ui, -apple-system,
       'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --sb-font-display: 'Fraunces Variable', 'Fraunces', 'Noto Kufi Arabic Variable', ui-serif, Georgia, Cambria,
-      'Times New Roman', serif;
+    --sb-font-display: var(--sb-font-sans); /* minimal: one typeface everywhere */
     --sb-font-arabic: 'Noto Kufi Arabic Variable', 'Noto Kufi Arabic', 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI',
       Tahoma, sans-serif;
     --sb-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
@@ -49,8 +48,8 @@
     --sb-weight-medium: 500;
     --sb-weight-semibold: 600;
     --sb-weight-bold: 700;
-    --sb-weight-heading: 650; /* Inter headings */
-    --sb-weight-display: 560; /* Fraunces display */
+    --sb-weight-heading: 600; /* Inter headings */
+    --sb-weight-display: 600; /* Inter display */
 
     --sb-leading-none: 1;
     --sb-leading-tight: 1.12;
@@ -59,8 +58,8 @@
     --sb-leading-relaxed: 1.65;
     --sb-leading-arabic: 1.85; /* Kufi has tall ascenders and descenders */
 
-    --sb-tracking-tighter: -0.03em; /* display */
-    --sb-tracking-tight: -0.015em; /* headings */
+    --sb-tracking-tighter: -0.035em; /* display */
+    --sb-tracking-tight: -0.02em; /* headings */
     --sb-tracking-normal: 0;
     --sb-tracking-wide: 0.04em;
     --sb-tracking-caps: 0.14em; /* eyebrows, uppercase labels */
@@ -83,19 +82,19 @@
     --sb-color-terracotta-text: #a84b28;
 
     /* ---------------------------------------------------------------- Neutrals (contract) */
-    --sb-color-bg: #fbf8f3; /* ivory page background */
+    --sb-color-bg: #fafaf8; /* near-white page background */
     --sb-color-surface: #ffffff;
-    --sb-color-surface-2: #f4eee5; /* sand */
-    --sb-color-border: #e6ded2;
+    --sb-color-surface-2: #f3f2ee; /* quiet sand */
+    --sb-color-border: #e4e2dc;
     --sb-color-text: #18232d; /* ink */
     --sb-color-text-muted: #5c6873;
     --sb-color-text-inverse: #ffffff;
 
     /* Neutral extras */
-    --sb-color-surface-3: #ece4d7; /* pressed sand, skeleton base */
-    --sb-color-surface-hover: #faf6f0; /* row hover on white */
-    --sb-color-border-subtle: #efe9df; /* hairline dividers */
-    --sb-color-border-strong: #978b7c; /* form-control borders: >= 3:1 on white and ivory */
+    --sb-color-surface-3: #e9e7e1; /* pressed sand, skeleton base */
+    --sb-color-surface-hover: #f7f6f3; /* row hover on white */
+    --sb-color-border-subtle: #eeece8; /* hairline dividers */
+    --sb-color-border-strong: #8f8b84; /* form-control borders: >= 3:1 on white and ivory */
     --sb-color-text-subtle: #66707b; /* placeholders: >= 4.6:1 on white and ivory */
     --sb-color-ink: #0d2230; /* dark sections, footer, toasts */
     --sb-color-ink-2: #13303f;
@@ -137,20 +136,20 @@
     --sb-color-selection: #f1dfae;
 
     /* ---------------------------------------------------------------- Radii (contract) */
-    --sb-radius-xs: 4px;
-    --sb-radius-sm: 8px;
-    --sb-radius-md: 12px;
-    --sb-radius-lg: 16px;
-    --sb-radius-xl: 24px;
+    --sb-radius-xs: 2px;
+    --sb-radius-sm: 4px;
+    --sb-radius-md: 6px;
+    --sb-radius-lg: 8px;
+    --sb-radius-xl: 10px;
     --sb-radius-pill: 999px;
 
     /* ---------------------------------------------------------------- Shadows (warm ink tint) */
-    --sb-shadow-sm: 0 1px 2px rgb(24 35 45 / 0.06), 0 1px 3px rgb(24 35 45 / 0.06);
-    --sb-shadow-md: 0 2px 4px -1px rgb(24 35 45 / 0.06), 0 8px 18px -6px rgb(24 35 45 / 0.12);
-    --sb-shadow-lg: 0 4px 10px -4px rgb(24 35 45 / 0.1), 0 20px 40px -14px rgb(24 35 45 / 0.22);
-    --sb-shadow-xl: 0 10px 24px -10px rgb(13 34 48 / 0.18), 0 36px 72px -24px rgb(13 34 48 / 0.38);
-    --sb-shadow-inset: inset 0 1px 2px rgb(24 35 45 / 0.06);
-    --sb-shadow-primary: 0 1px 2px rgb(10 67 87 / 0.25), 0 6px 16px -6px rgb(10 67 87 / 0.45);
+    --sb-shadow-sm: 0 1px 2px rgb(24 35 45 / 0.04);
+    --sb-shadow-md: 0 1px 2px rgb(24 35 45 / 0.04), 0 4px 12px -6px rgb(24 35 45 / 0.08);
+    --sb-shadow-lg: 0 2px 6px -2px rgb(24 35 45 / 0.06), 0 12px 28px -12px rgb(24 35 45 / 0.14);
+    --sb-shadow-xl: 0 4px 12px -4px rgb(13 34 48 / 0.1), 0 24px 48px -20px rgb(13 34 48 / 0.24);
+    --sb-shadow-inset: none;
+    --sb-shadow-primary: none;
 
     /* ---------------------------------------------------------------- Spacing (contract: 1..8) */
     --sb-space-1: 4px;
@@ -202,13 +201,12 @@
       box-shadow var(--sb-duration-base) var(--sb-ease-out);
 
     /* ---------------------------------------------------------------- Glass (floating map panels) */
-    --sb-glass-bg: rgb(255 255 255 / 0.8);
-    --sb-glass-bg-strong: rgb(255 255 255 / 0.92);
-    --sb-glass-bg-dark: rgb(13 34 48 / 0.76);
-    --sb-glass-border: rgb(255 255 255 / 0.7);
-    --sb-glass-blur: 16px;
-    --sb-glass-shadow: 0 1px 2px rgb(13 34 48 / 0.08), 0 12px 32px -12px rgb(13 34 48 / 0.3),
-      inset 0 1px 0 rgb(255 255 255 / 0.65);
+    --sb-glass-bg: #ffffff; /* minimal: solid panels, no frosted glass */
+    --sb-glass-bg-strong: #ffffff;
+    --sb-glass-bg-dark: rgb(13 34 48 / 0.92);
+    --sb-glass-border: var(--sb-color-border, #e4e2dc);
+    --sb-glass-blur: 0px;
+    --sb-glass-shadow: 0 1px 2px rgb(13 34 48 / 0.05), 0 6px 16px -10px rgb(13 34 48 / 0.16);
 
     /* ---------------------------------------------------------------- Categories & status
        Defaults mirror src/lib/categories.ts (the single source of truth). applyThemeVars() in
