@@ -21,9 +21,14 @@ Why three endpoints on one table (the security model):
 
 | Endpoint | Shared with | Allowed operations | Filter / hidden fields | Used by |
 |---|---|---|---|---|
-| `Baghdad_POI` (full layer) | **only** the owner and the group *Salam Baghdad Managers* | Query, Create, Update, Delete | nothing hidden | manager console, with the signed-in user's token |
+| `Baghdad_POI` (full layer) | **only** the owner's organization (not public) | Query, Create, Update, Delete | nothing hidden | manager console, with the signed-in user's token |
 | `Baghdad_POI_public` (view) | Everyone (public) | **Query only** | `status = 'approved'`; private fields hidden | public map, hub |
 | `Baghdad_POI_submit` (view) | Everyone (public) | **Create only** (no query/update/delete) | `status`, review and enrichment fields hidden → a new row always gets the default `status = 'pending'` and nobody can read other submissions | submission form (and optionally Survey123) |
+
+Who counts as a manager: every member of the organization that owns the layer. Members read
+everything, including the submitters' private contact details. Approving, rejecting and editing
+also need a role with editing privileges (*User*, *Publisher* or *Administrator*). Members with the
+*Viewer* role can open the console but their changes are refused.
 
 Accepting a place = the manager sets `status = 'approved'` (+ `reviewed_at`, `reviewed_by`) on the
 full layer → the row immediately satisfies the public view's definition → it appears in the app.
@@ -86,9 +91,11 @@ The machine-readable version of this table (with every domain) is [`arcgis/schem
    (locally: `python arcgis/setup_arcgis.py --username <you>`; add `--dry-run` to only print the payloads).
 4. The script creates the service + layer from the schema, loads the ~2,500 OpenStreetMap places with
    `status = approved`, creates both views with their capabilities, definition query, hidden fields
-   and public sharing, creates the group *Salam Baghdad Managers* and shares the full layer with it
-   only, and finally prints the three URLs as a ready `.env` snippet.
-5. Add your managers to the group. Continue with **section 4 (OAuth app)** and **section 5 (env)**.
+   and public sharing, shares the full layer with your organization only, and finally prints the three
+   URLs as a ready `.env` snippet. Re-running it on an existing setup switches the sharing to the
+   organization and removes the old *Salam Baghdad Managers* group from it.
+5. Every member of your organization can now sign in to the manager console, so no group is needed.
+   Continue with **section 4 (OAuth app)** and **section 5 (env)**.
 
 > The script was written without access to an ArcGIS organization, so it could not be executed
 > end-to-end here. It uses standard, documented calls (`create_service`, `add_to_definition`,
@@ -112,8 +119,9 @@ The machine-readable version of this table (with every domain) is [`arcgis/schem
    All rows have `status = approved` and `source = osm`.
 4. **Settings** of the layer item: enable *Editing* (add, update, delete), **enable Attachments**,
    enable *Keep track of created and updated features* (editor tracking), and under *Sharing* keep it
-   **not public** — share it only with a new group *Salam Baghdad Managers* (Groups → Create group,
-   private; add the managers).
+   **not public**. Share it with your **Organization** only, so every member of your organization can
+   manage places after signing in. If an older setup shared it with the group *Salam Baghdad Managers*,
+   untick that group.
 5. **Public view.** Item page → *Create View Layer* → name `Baghdad_POI_public` → after creation open
    its item page: *Visualization* → *Filter* → `status is approved` → save as view definition (or
    *Settings → Define fields / Area* in newer UIs: set the definition query `status = 'approved'`);
@@ -140,8 +148,8 @@ https://<your-domain>/manager/
 ```
 
 Copy the **Client ID** → `ARCGIS_CLIENT_ID`. The app uses the authorization-code flow with PKCE,
-so no client secret is ever shipped to the browser. Users who can sign in but are not members of
-the managers group get a clear "no access" error, because the full layer is not shared with them.
+so no client secret is ever shipped to the browser. Accounts from outside your organization can sign
+in to ArcGIS but get a clear "no access" error, because the full layer is shared with your organization only.
 ArcGIS built-in accounts can alternatively sign in with username/password (no client id needed).
 
 ## 5. Point the app at ArcGIS
@@ -178,7 +186,7 @@ page offers it as an alternative. Submissions land in the same review queue in t
 4. *Approve & publish* → the toast offers *View*; `/map/#poi=form-…` shows it (the public view now returns it).
 5. *Reject* another one with a reason → gone from the map, visible under **Rejected** with the note.
 6. *Unpublish* an approved place → back to Pending, disappears from the map within `REFRESH_INTERVAL_SEC`.
-7. Sign in with an ArcGIS user who is **not** in the managers group → "Your ArcGIS account has no access to the POI layer".
+7. Sign in with an ArcGIS user from **another** organization → "Your ArcGIS account has no access to the POI layer. Sign in with an account of the organization that owns it".
 
 ## 8. Troubleshooting
 
@@ -188,7 +196,7 @@ page offers it as an alternative. Submissions land in the same review queue in t
 | Form: *ArcGIS rejected the data (… field …)* | a hidden/missing field in the submit view; the app only sends fields that exist and are editable in the view's metadata — check the view's field visibility and field names |
 | Form: *does not accept new entries* | the submit view has no **Create** capability or editing is disabled |
 | 498 / 499 *token invalid / required* | the manager's session expired (sign in again) or the full layer is being used anonymously |
-| 403 on the full layer | the signed-in user is not in the managers group / layer not shared with the group |
+| 403 on the full layer | the signed-in user belongs to another organization, or the full layer is not shared with the organization |
 | Photo missing in the app | attachments not enabled on the layer, or `hasAttachments` false on the views (enable attachments before creating the views) |
 | Points land in the wrong place | the layer's spatial reference is reported in its metadata; the app converts to Web Mercator (102100/3857) or sends WGS84 with `spatialReference 4326` — do not change the layer SR after creation |
 | CORS errors | ArcGIS Online allows all origins for feature services; for ArcGIS Enterprise add your domain under *Organization → Security → Allowed origins* |

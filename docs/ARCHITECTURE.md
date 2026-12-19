@@ -118,7 +118,7 @@ so one mapping function (`src/data/mapping.ts`) converts both to `Poi`.
 
 Three endpoints (all on the same data — **hosted feature layer views**):
 
-1. **Full layer** `Baghdad_POI` — NOT shared publicly (owner + a "Salam Baghdad Managers" group). Capabilities:
+1. **Full layer** `Baghdad_POI`: NOT shared publicly, only with the owner's organization (every member who signs in is a manager). Capabilities:
    query, create, update, delete. Used by the **manager** (`ARCGIS_POI_LAYER_URL`) with an OAuth token.
 2. **Public view** `Baghdad_POI_public` — shared with *Everyone*; **query only**; view definition
    `status = 'approved'`; private fields hidden. Used by the **touristic app and hub** (`ARCGIS_PUBLIC_LAYER_URL`).

@@ -268,7 +268,7 @@ export function toDataServiceError(e: unknown, layer: LayerKind, anonymous: bool
     return new DataServiceError(
       anonymous
         ? `Access to the ${what} was denied. (ArcGIS Online: check the view's sharing and its allowed operations.)`
-        : 'Your ArcGIS account has no access to the POI layer.',
+        : 'Your ArcGIS account has no access to the POI layer. Sign in with an account of the organization that owns it.',
       'forbidden',
       e,
     );

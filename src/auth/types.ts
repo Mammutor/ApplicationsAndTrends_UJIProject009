@@ -1,8 +1,9 @@
 /**
  * Manager authentication contracts (implemented in src/auth/index.ts).
  *
- * ARCGIS mode: real access control is enforced by ArcGIS Online — the full layer is NOT shared
- * publicly, so only signed-in members with access can read submissions or change status.
+ * ARCGIS mode: real access control is enforced by ArcGIS Online. The full layer is shared with the
+ * owner's organization only (not public), so any signed-in member of that organization can read
+ * submissions and, with editing privileges, change their status. Accounts from elsewhere get 403.
  * DEMO mode: a passcode gate only (data lives in the visitor's own browser).
  */
 import type { DataMode } from '../lib/config';

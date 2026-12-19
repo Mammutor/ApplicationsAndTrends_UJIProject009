@@ -9,7 +9,8 @@ What it does (see docs/ARCGIS_SETUP.md):
   3. creates the two hosted feature layer views:
        Baghdad_POI_public  (Query only, status = 'approved', private fields hidden, shared with everyone)
        Baghdad_POI_submit  (Create only, status/review fields hidden, shared with everyone)
-  4. creates/uses the group "Salam Baghdad Managers" and shares the full layer with it,
+  4. shares the full layer with your organization only (not public); every member of the
+     organization who has editing privileges can manage places, no extra group is needed,
   5. prints the three layer URLs and a ready-to-paste .env snippet.
 
 Run it in an ArcGIS Online Notebook (recommended — GIS("home") uses your session):
@@ -40,7 +41,8 @@ from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-MANAGERS_GROUP = "Salam Baghdad Managers"
+# Earlier versions shared the full layer with this group; it is removed from the sharing on re-run.
+LEGACY_MANAGERS_GROUP = "Salam Baghdad Managers"
 BATCH = 500
 
 
@@ -97,24 +99,28 @@ def share_with_everyone(item) -> None:
         item.share(everyone=True, org=True)
 
 
-def share_with_group_only(item, group, attempts: int = 6) -> None:
-    """Share `item` with `group` only (not public, not org). The old Item.share() resolves group ids
-    through the search index, which lags behind a freshly created group ("Cannot find group with id"),
-    so pass the Group object to Item.sharing and retry a few times while the portal catches up."""
+def share_with_org_only(item, attempts: int = 6) -> None:
+    """Share `item` with the organization only: not public, and no longer with the legacy managers
+    group. Signing in is then enough for any member of the organization; people outside it get 403."""
     for attempt in range(1, attempts + 1):
         try:
             if hasattr(item, "sharing"):
-                item.sharing.sharing_level = "PRIVATE"
-                if not any(g.id == group.id for g in item.sharing.groups.list()):
-                    if not item.sharing.groups.add(group):
-                        raise RuntimeError("sharing.groups.add returned False")
+                item.sharing.sharing_level = "ORGANIZATION"
+                for g in list(item.sharing.groups.list()):
+                    if g.title == LEGACY_MANAGERS_GROUP:
+                        item.sharing.groups.remove(g)
+                        log(f"  removed the legacy group '{LEGACY_MANAGERS_GROUP}' from the sharing")
             else:
-                item.share(everyone=False, org=False, groups=[group.id])
+                item.share(everyone=False, org=True)
+                legacy = [g.id for g in item.shared_with.get("groups", []) if g.title == LEGACY_MANAGERS_GROUP]
+                if legacy:
+                    item.unshare(groups=legacy)
+                    log(f"  removed the legacy group '{LEGACY_MANAGERS_GROUP}' from the sharing")
             return
         except Exception as exc:  # noqa: BLE001
             if attempt == attempts:
                 raise
-            log(f"  sharing with group failed ({exc}); retrying in {attempt * 5}s…")
+            log(f"  sharing with the organization failed ({exc}); retrying in {attempt * 5}s…")
             time.sleep(attempt * 5)
 
 
@@ -281,15 +287,10 @@ def main() -> int:
         urls[key] = view_layer.url
         log(f"  URL: {view_layer.url}")
 
-    # ------------------------------------------------------------------ 4. managers group
-    # the user's own group list is authoritative; search can lag behind a group created moments ago
-    my_groups = (gis.users.me.groups or []) if gis.users.me else []
-    groups = [g for g in my_groups if g.title == MANAGERS_GROUP] or [
-        g for g in gis.groups.search(f'title:"{MANAGERS_GROUP}"') if g.title == MANAGERS_GROUP
-    ]
-    group = groups[0] if groups else gis.groups.create(title=MANAGERS_GROUP, tags="salam baghdad", description="Members may review and publish places.", access="private", auto_join=False)
-    share_with_group_only(item, group)
-    log(f"Full layer shared with group '{MANAGERS_GROUP}' only (add your managers to this group).")
+    # ------------------------------------------------------------------ 4. organization sharing
+    share_with_org_only(item)
+    org = getattr(gis.properties, "name", None) or "your organization"
+    log(f"Full layer shared with the organization '{org}' only. Every member who signs in can open the manager console.")
 
     # ------------------------------------------------------------------ 5. summary
     print("\n# ---- paste into .env ----------------------------------------------")

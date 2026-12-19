@@ -42,7 +42,7 @@ The backend is one hosted feature layer, `Baghdad_POI`, plus two views:
 
 | Endpoint | Sharing | Operations | Used by |
 |---|---|---|---|
-| `Baghdad_POI` | managers group only | query / update / delete | manager console (OAuth token) |
+| `Baghdad_POI` | your organization only | query / update / delete | manager console (OAuth token) |
 | `Baghdad_POI_public` | everyone | query only, `status = 'approved'`, private fields hidden | map, hub |
 | `Baghdad_POI_submit` | everyone | **add only**, `status` hidden (defaults to `pending`) | form, optional Survey123 |
 
