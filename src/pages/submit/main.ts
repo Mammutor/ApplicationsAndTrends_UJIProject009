@@ -13,9 +13,9 @@ render(
   html`
     <div class="sb-section sb-section--tight sb-section--pattern sp-hero">
       <div class="sb-container sb-container--narrow">
-        <p class="sb-eyebrow">Be part of our solution</p>
+        <p class="sb-eyebrow">Join in</p>
         <h1 class="sb-display-3">Add your place to the <em>Baghdad</em> map</h1>
-        <p class="sb-lead">Run a hotel, café, restaurant or know a place every visitor should see? Tell us about it in five short steps. A manager reviews every proposal before it goes live, so only accurate, welcoming places reach travellers.</p>
+        <p class="sb-lead">Run a hotel, café, restaurant or know a place every visitor should see? Tell us about it in five short steps. Our team reviews every proposal before it goes live, so only accurate, welcoming places reach travellers.</p>
         <ul class="sp-perks" role="list">
           <li>${icon('clock', { size: 18 })}Takes about 3 minutes</li>
           <li>${icon('lock', { size: 18 })}Your contact details stay private</li>

@@ -1,5 +1,5 @@
 /**
- * Submission form — a Survey123-style wizard to propose a new place.
+ * Submission form — a step-by-step wizard to propose a new place.
  *
  *   mountSubmitForm(container, { variant: 'page' | 'embedded', onSubmitted })
  *
@@ -12,7 +12,6 @@ import { getPublicDataService } from '../../data';
 import { DataServiceError } from '../../data/service';
 import { ROUTES } from '../../lib/brand';
 import { CATEGORIES, getCategory, isCategoryId } from '../../lib/categories';
-import { getConfig } from '../../lib/config';
 import { debounce, haversineMeters, html, normalizeForSearch, qs, qsa, render, safeUrl, toElement, type RawHtml } from '../../lib/dom';
 import { icon } from '../../lib/icons';
 import type { CategoryId, Poi, PoiSubmission, PriceLevel, SubmitterRole, TriState, Wheelchair } from '../../lib/types';
@@ -175,7 +174,6 @@ const input = (id: string, value: string, attrs: RawHtml = html``): RawHtml =>
 
 export function mountSubmitForm(container: HTMLElement, options: SubmitFormOptions): SubmitFormHandle {
   const data = getPublicDataService();
-  const cfg = getConfig();
   let draft = loadDraft();
   let stepIndex = 0;
   let errors: Errors = {};
@@ -440,10 +438,8 @@ export function mountSubmitForm(container: HTMLElement, options: SubmitFormOptio
       root,
       html`
         ${!data.canSubmit()
-          ? html`<div class="sb-alert sb-alert--warning sf__notice"><span class="sb-alert__icon">${icon('alert-triangle', { size: 20 })}</span><div class="sb-alert__body"><span class="sb-alert__title">Submissions are temporarily unavailable</span><span>The submission layer is not configured. ${cfg.survey123Url ? html`You can still use the <a href="${safeUrl(cfg.survey123Url) ?? '#'}" target="_blank" rel="noopener noreferrer">official Survey123 form</a>.` : 'Please try again later.'}</span></div></div>`
-          : cfg.survey123Url
-            ? html`<p class="sf__alt">${icon('forms', { size: 16 })} Prefer ArcGIS Survey123? <a href="${safeUrl(cfg.survey123Url) ?? '#'}" target="_blank" rel="noopener noreferrer">Open the official Survey123 form</a> — it feeds the same review queue.</p>`
-            : ''}
+          ? html`<div class="sb-alert sb-alert--warning sf__notice"><span class="sb-alert__icon">${icon('alert-triangle', { size: 20 })}</span><div class="sb-alert__body"><span class="sb-alert__title">Submissions are temporarily unavailable</span><span>Please try again later.</span></div></div>`
+          : ''}
         ${stepper()}
         <form class="sb-form sf__form" novalidate aria-labelledby="sf-step-title">
           <p class="sb-sr-only" id="sf-step-title">Step ${stepIndex + 1} of ${STEPS.length}: ${step.label}</p>

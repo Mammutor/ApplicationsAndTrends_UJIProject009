@@ -1,4 +1,4 @@
-/* Hub / story map page */
+/* Home page */
 
 /* ---------------------------------------------------------------- Hero */
 .hb-hero {
@@ -252,80 +252,6 @@
 
   .hb-chapter {
     scroll-margin-top: 30vh;
-  }
-}
-
-/* ---------------------------------------------------------------- Flow */
-.hb-flow {
-  margin: var(--sb-space-7, 48px) 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.hb-flow__steps {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: flow;
-}
-
-@media (min-width: 900px) {
-  .hb-flow__steps {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-.hb-flow__step {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px;
-  border: 1px solid var(--sb-color-border, #e6ded2);
-  border-radius: var(--sb-radius-lg, 16px);
-  background: var(--sb-color-surface, #fff);
-  font-size: var(--sb-text-sm, 0.875rem);
-  color: var(--sb-color-text-muted, #5c6873);
-}
-
-.hb-flow__step strong {
-  color: var(--sb-color-text, #18232d);
-}
-
-.hb-flow__step--hub {
-  border-color: var(--sb-color-primary, #0e5a73);
-  background: var(--sb-color-primary-soft, #e3f1f4);
-}
-
-.hb-flow__icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 6px;
-  border-radius: 12px;
-  background: var(--sb-color-surface-2, #f4eee5);
-  color: var(--sb-color-primary, #0e5a73);
-}
-
-.hb-flow__step--hub .hb-flow__icon {
-  background: var(--sb-color-primary, #0e5a73);
-  color: #fff;
-}
-
-@media (min-width: 900px) {
-  .hb-flow__step:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: -13px;
-    width: 14px;
-    height: 2px;
-    background: var(--sb-color-border-strong, #978b7c);
   }
 }
 

@@ -1,6 +1,6 @@
 /**
- * Hub / story map — the promotional website: hero, why Baghdad, scrollytelling story map,
- * our solution, categories, how it works, benefits, embedded submission form, FAQ.
+ * Home page: hero, why Baghdad, scrollytelling city tour, the platform, categories, how it
+ * works, benefits, embedded submission form, FAQ.
  */
 import './hub-page.css';
 import { getPublicDataService } from '../../data';
@@ -55,7 +55,7 @@ render(
       <div class="sb-container hb-hero__inner">
         <p class="sb-eyebrow">${BRAND.nameAr} · Community-curated guide</p>
         <h1 class="sb-display-1" id="hero-title">Discover the <em>City of Peace</em></h1>
-        <p class="sb-lead hb-hero__lead">Hotels, hostels, tea houses, masgouf restaurants, Abbasid monuments and riverside parks — Baghdad's places worth visiting, on one beautiful map. Built with OpenStreetMap, curated by the people who know the city.</p>
+        <p class="sb-lead hb-hero__lead">Hotels, hostels, tea houses, masgouf restaurants, Abbasid monuments and riverside parks — Baghdad's places worth visiting, on one beautiful map. Curated by the people who know the city.</p>
         <div class="sb-cluster sb-cluster--lg">
           <a class="sb-btn sb-btn--primary sb-btn--lg" href="${ROUTES.map}">${icon('map-2', { size: 20 })}Explore the map</a>
           <a class="sb-btn sb-btn--secondary sb-btn--lg" href="#join">${icon('map-pin-plus', { size: 20 })}Add your place</a>
@@ -80,19 +80,19 @@ render(
               <p>Baghdad was founded in 762 CE by the Abbasid caliph al-Mansur as <strong>Madinat al-Salam</strong>, the City of Peace. Its famous Round City grew within a few decades into one of the largest cities in the world and the heart of the Islamic Golden Age: scholars at the House of Wisdom translated Greek, Persian and Indian science, and the <em>One Thousand and One Nights</em> immortalised its bazaars and palaces.</p>
               <p>Today the capital of Iraq is home to more than seven million people. Between the Mustansiriya madrasa, the gilded domes of Kadhimiya, the booksellers of Al-Mutanabbi Street and the fish grilled over open fires on Abu Nuwas Street, visitors find a city that is rediscovering its role as a destination — and a community eager to show it to them.</p>
             </div>
-            <a class="sb-btn sb-btn--secondary" href="#story">${icon('book-2', { size: 18 })}Take the story tour</a>
+            <a class="sb-btn sb-btn--secondary" href="#story">${icon('book-2', { size: 18 })}Take the city tour</a>
           </div>
           <div class="sb-split__media hb-why__media" id="why-media"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================ Story map -->
+    <!-- ================================================================ City tour -->
     <section class="hb-story" id="story" aria-labelledby="story-title">
       <div class="hb-story__intro sb-container">
-        <p class="sb-eyebrow">Story map</p>
+        <p class="sb-eyebrow">City tour</p>
         <h2 class="sb-section__title" id="story-title">A tour from the <em>Round City</em> to today</h2>
-        <p class="sb-lead">Scroll to fly between twelve landmarks. Every stop is a real place from OpenStreetMap, with texts adapted from Wikipedia.</p>
+        <p class="sb-lead">Scroll to travel between twelve landmarks, from the Abbasid capital to the Baghdad of today.</p>
       </div>
       <div class="hb-story__layout">
         <div class="hb-story__sticky"><div class="hb-story__map" id="story-map"></div><div class="hb-story__progress" id="story-progress"></div></div>
@@ -100,30 +100,19 @@ render(
       </div>
     </section>
 
-    <!-- ================================================================ Our solution -->
-    <section class="sb-section sb-section--sand" id="solution" aria-labelledby="solution-title">
+    <!-- ================================================================ The platform -->
+    <section class="sb-section sb-section--sand" id="platform" aria-labelledby="platform-title">
       <div class="sb-container">
         <div class="sb-section__header sb-section__header--center">
-          <p class="sb-eyebrow">Our solution</p>
-          <h2 class="sb-section__title" id="solution-title">One platform, <em>four</em> parts</h2>
-          <p class="sb-lead">Open data goes in, curated places come out — with a human in the loop.</p>
+          <p class="sb-eyebrow">${BRAND.name}</p>
+          <h2 class="sb-section__title" id="platform-title">Baghdad, <em>in one place</em></h2>
+          <p class="sb-lead">Find where to stay, eat and explore, and help others discover the city.</p>
         </div>
-        <div class="sb-grid sb-grid--4">
-          ${feature('map-2', 'Touristic app', html`A public, mobile-friendly map of every approved place with distinct symbols per category, search, filters and rich popups. <a href="${ROUTES.map}">Open it</a>.`)}
-          ${feature('forms', 'Submission form', html`A Survey123-style wizard where owners and visitors propose new places with an exact location, details and a photo. <a href="${ROUTES.submit}">Try it</a>.`, 'accent')}
-          ${feature('shield-check', 'Manager console', 'A restricted console shows every proposal privately, with the submitter’s contact details, and lets the manager publish, reject or fix it — always showing what is public and what is not.', 'terracotta')}
-          ${feature('world', 'This hub', 'The public face of the project: the story of the city, how the solution works, and the invitation to be part of it.')}
+        <div class="sb-grid sb-grid--3">
+          ${feature('map-2', 'Explore the map', html`Every place worth visiting, with its own symbol, search, filters and details at a glance. Works on any phone. <a href="${ROUTES.map}">Open the map</a>.`)}
+          ${feature('map-pin-plus', 'Add your place', html`Owners and locals can propose a place in a few minutes, with its exact location, details and a photo. <a href="${ROUTES.submit}">Add a place</a>.`, 'accent')}
+          ${feature('shield-check', 'Reviewed by people', 'Our team checks every proposal before it goes live and keeps listings accurate, so travellers can rely on what they find.', 'terracotta')}
         </div>
-        <figure class="hb-flow" aria-labelledby="flow-caption">
-          <ol class="hb-flow__steps" role="list">
-            <li class="hb-flow__step"><span class="hb-flow__icon">${icon('map', { size: 22 })}</span><strong>OpenStreetMap</strong><span>2,500+ places fetched with an Overpass query</span></li>
-            <li class="hb-flow__step"><span class="hb-flow__icon">${icon('forms', { size: 22 })}</span><strong>Community form</strong><span>new proposals, stored as <em>pending</em></span></li>
-            <li class="hb-flow__step hb-flow__step--hub"><span class="hb-flow__icon">${icon('database', { size: 22 })}</span><strong>ArcGIS Online</strong><span>one hosted feature layer <code>Baghdad_POI</code></span></li>
-            <li class="hb-flow__step"><span class="hb-flow__icon">${icon('shield-lock', { size: 22 })}</span><strong>Manager</strong><span>private full layer → approve or reject</span></li>
-            <li class="hb-flow__step"><span class="hb-flow__icon">${icon('world', { size: 22 })}</span><strong>Public view</strong><span>only <em>approved</em> rows reach the app</span></li>
-          </ol>
-          <figcaption id="flow-caption" class="sb-text-sm sb-text-muted sb-text-center">Three endpoints on one table: a private full layer for managers, an add-only view for the form and a read-only view filtered to approved places for everyone.</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -148,8 +137,8 @@ render(
         </div>
         <ol class="hb-steps" role="list">
           <li class="hb-step"><span class="hb-step__num">1</span><h3>Submit</h3><p>Fill in the form: category, name, exact location on the map, opening hours, contact details and a photo. Three minutes, no account needed.</p></li>
-          <li class="hb-step"><span class="hb-step__num">2</span><h3>Review</h3><p>Your proposal is stored privately. A manager checks it, may tidy up the details and contacts you if something is unclear.</p></li>
-          <li class="hb-step"><span class="hb-step__num">3</span><h3>Publish</h3><p>Once approved, your place appears instantly in the public app with its symbol, details and photo — shareable with a link.</p></li>
+          <li class="hb-step"><span class="hb-step__num">2</span><h3>Review</h3><p>Your proposal stays private while our team checks it. We may tidy up the details and contact you if something is unclear.</p></li>
+          <li class="hb-step"><span class="hb-step__num">3</span><h3>Publish</h3><p>Once approved, your place appears on the map with its symbol, details and photo, ready to share with a link.</p></li>
         </ol>
       </div>
     </section>
@@ -162,11 +151,11 @@ render(
           <h2 class="sb-section__title" id="benefits-title">Good for <em>travellers</em>, good for the <em>city</em></h2>
         </div>
         <div class="sb-grid sb-grid--3">
-          ${feature('compass', 'Trustworthy for visitors', 'Every community place is reviewed before it goes live, and OpenStreetMap data is filtered for tourism relevance — no spam, no closed venues.')}
+          ${feature('compass', 'Trustworthy for visitors', 'Every place is reviewed before it goes live and selected for what matters to visitors. No spam, no closed venues.')}
           ${feature('building-store', 'Free visibility for businesses', 'A listing with your photo, hours, phone and website, found by travellers planning their trip — at no cost.', 'accent')}
           ${feature('language', 'Arabic and English', 'Names are shown in both scripts, and the map renders Arabic labels natively — useful for locals and visitors alike.', 'terracotta')}
-          ${feature('database', 'Open data, open standards', 'Places come from OpenStreetMap and live in ArcGIS Online, so they can be reused in other maps, apps and analyses.')}
-          ${feature('device-floppy', 'Keeps improving', 'Managers can correct details, and the community can propose new places any time — the map grows with the city.', 'accent')}
+          ${feature('world', 'No app to install', 'The map runs in any browser, on phones as well as laptops. Open the link and start exploring.')}
+          ${feature('device-floppy', 'Keeps improving', 'Our team keeps details up to date, and anyone can propose new places at any time. The map grows with the city.', 'accent')}
           ${feature('share', 'Share any place', 'Every place has its own link and directions button, ready to send to a friend or a guest.', 'terracotta')}
         </div>
       </div>
@@ -176,9 +165,9 @@ render(
     <section class="sb-section sb-section--sand" id="join" aria-labelledby="join-title">
       <div class="sb-container">
         <div class="sb-section__header sb-section__header--center">
-          <p class="sb-eyebrow">Be part of our solution</p>
+          <p class="sb-eyebrow">Join in</p>
           <h2 class="sb-section__title" id="join-title">Add <em>your</em> place</h2>
-          <p class="sb-lead">Know a place every visitor should see? Propose it right here. A manager reviews it before it is published.</p>
+          <p class="sb-lead">Know a place every visitor should see? Propose it right here. Our team reviews it before it is published.</p>
         </div>
         <div class="sb-card sb-card--raised hb-join"><div class="sb-card__body" id="hub-form"></div></div>
       </div>
@@ -192,12 +181,11 @@ render(
           <h2 class="sb-section__title" id="faq-title">Questions &amp; <em>answers</em></h2>
         </div>
         <div class="sb-accordion-group">
-          ${faq('Where does the data come from?', html`Most places come from <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, fetched with a public Overpass query and filtered to tourism-relevant categories. Community proposals are added through the form. Everything is stored in an ArcGIS Online hosted feature layer.`)}
-          ${faq('Is my submission public immediately?', 'No. New proposals are stored with the status “pending” and are only visible to the manager. They appear on the public map once approved.')}
-          ${faq('Who sees my contact details?', 'Only the reviewing manager. Your name, e-mail and phone are stored in private fields that are hidden from the public view of the data.')}
-          ${faq('Can I use the official Survey123 app instead?', 'Yes. The data model is built for it: a Survey123 form on the same layer writes into the same review queue. If the manager has configured one, the form page links to it.')}
-          ${faq('Something on the map is wrong. What can I do?', html`Submit the place again with the corrected details and mention the problem in the description — the manager can merge or fix it. For OpenStreetMap places you can also edit the source data at <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">openstreetmap.org</a>.`)}
-          ${faq('Is the app free?', 'Yes. The map, the form and the hub are free to use. Listing a place is free as well.')}
+          ${faq('Where does the data come from?', html`Our listings build on open map data from <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, selected for what matters to visitors, and on places proposed by our community. Full credits are in the footer of every page.`)}
+          ${faq('Is my submission public immediately?', 'No. Our team reviews every new proposal first. Your place appears on the public map once it is approved.')}
+          ${faq('Who sees my contact details?', 'Only our review team. Your name, e-mail and phone are never shown on the public map.')}
+          ${faq('Something on the map is wrong. What can I do?', html`Submit the place again with the corrected details and mention the problem in the description — our team will fix it. For places from OpenStreetMap you can also edit the source data at <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">openstreetmap.org</a>.`)}
+          ${faq('Is the app free?', 'Yes. The map and the website are free to use, and listing a place is free as well.')}
         </div>
       </div>
     </section>`,

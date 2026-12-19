@@ -45,12 +45,11 @@ export function mountSiteFooter(target: HTMLElement): void {
                 Descriptions adapted from ${ext('https://en.wikipedia.org/', 'Wikipedia')} (CC BY-SA 4.0); photos from
                 ${ext('https://commons.wikimedia.org/', 'Wikimedia Commons')} (credits on each photo).
                 Icons: ${ext('https://tabler.io/icons', 'Tabler Icons')} (MIT). Maps rendered with ${ext('https://maplibre.org/', 'MapLibre GL JS')}.
-                Data backend: ArcGIS Online.
               </p>
             </div>
           </div>
           <div class="sb-footer__bottom">
-            <span>© ${year} ${BRAND.name} · ${BRAND.projectCredit}</span>
+            <span>© ${year} ${BRAND.name}</span>
             <span lang="ar" dir="rtl">${BRAND.nameAr} — ${'دليلك إلى مدينة السلام'}</span>
           </div>
         </div>
