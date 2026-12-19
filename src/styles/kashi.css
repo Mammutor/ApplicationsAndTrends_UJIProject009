@@ -1,0 +1,374 @@
+/*
+ * Kashi identity layer (كاشي: the glazed tiles of Baghdad's shrines and Kadhimiya's courtyards).
+ *
+ * Bright white glaze, cobalt as the primary, turquoise as the third colour (it takes the
+ * --sb-color-terracotta slot) and saffron as the accent. Headings and Arabic are set in Reem Kufi,
+ * a geometric Kufic face with matching Latin. Signature details: a tile frieze under the header
+ * and along section edges, pointed-arch media, niche-shaped category tiles, eight-point-star
+ * medallions, buttons with a glazed saffron edge, and «بغداد» filled with tilework in the hero.
+ * Colours and fonts live in tokens.css; this file adds the ornaments.
+ *
+ * Unlayered on purpose, and every selector starts with :root, so these rules win over the layered
+ * components and over page stylesheets with lower specificity.
+ */
+
+/* ---------------------------------------------------------------- Type */
+:root :is(.sb-display-1, .sb-display-2, .sb-display-3, .sb-section__title) {
+  line-height: 1.1;
+}
+
+:root :is(.sb-display-1, .sb-display-2, .sb-display-3, .sb-section__title) em {
+  color: var(--sb-color-terracotta-text);
+}
+
+:root :is(.sb-section--ink, .sb-section--primary, .sb-on-dark) :is(.sb-display-1, .sb-display-2, .sb-display-3, .sb-section__title) em {
+  color: var(--sb-color-accent-bright);
+}
+
+:root :is(h1, h2, h3, .sb-display-1, .sb-display-2, .sb-display-3, .sb-section__title, .sb-btn, .sb-tab, .sb-eyebrow, .sb-card__title, .sb-feature__title, .hb-chapter__title, .sb-stat__label, .sb-drawer__title, .sb-header__title, .sb-logo__name) {
+  word-spacing: 0.1em;
+}
+
+:root .sb-eyebrow {
+  font-family: var(--sb-font-display);
+  font-weight: 600;
+  color: var(--sb-color-primary);
+}
+
+/* A small eight-point star instead of the dash */
+:root .sb-eyebrow::before {
+  width: 12px;
+  height: 12px;
+  background: var(--sb-color-accent);
+  clip-path: var(--ks-star);
+}
+
+:root :is(.sb-section--ink, .sb-section--primary, .sb-on-dark) .sb-eyebrow {
+  color: var(--sb-color-accent-bright);
+}
+
+:root :is(.sb-card__title, .sb-feature__title, .sb-accordion__summary) {
+  font-family: var(--sb-font-display);
+  font-weight: 650;
+}
+
+/* ---------------------------------------------------------------- Frieze and patterns */
+:root .sb-header {
+  border-bottom: 0;
+  background: var(--sb-color-surface);
+}
+
+:root .sb-header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 7px;
+  background: var(--ks-frieze) 0 0 / auto 7px repeat-x;
+  pointer-events: none;
+}
+
+:root .sb-header__title {
+  font-family: var(--sb-font-display);
+  color: var(--sb-color-primary);
+}
+
+:root .mg-user {
+  white-space: nowrap;
+}
+
+:root .sb-logo__name {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:root .sb-nav__link[aria-current='page'] {
+  background: var(--sb-color-primary);
+  color: #fff;
+}
+
+:root .sb-nav__link[aria-current='page'] > .icon {
+  color: var(--sb-color-accent-bright);
+}
+
+:root .sb-section--pattern::before {
+  background-image: var(--ks-zellige);
+  background-size: 48px 48px;
+  opacity: 0.07;
+}
+
+:root :is(.sb-section--ink, .sb-section--primary).sb-section--pattern::before {
+  opacity: 0.16;
+}
+
+:root .sb-section--sand {
+  background: var(--ks-frieze) 0 0 / auto 10px repeat-x, var(--sb-color-surface-2);
+}
+
+:root .sb-section--ink {
+  background: var(--ks-frieze) 0 0 / auto 10px repeat-x, var(--ks-frieze) 0 100% / auto 10px repeat-x, var(--sb-color-ink);
+}
+
+:root .sb-footer {
+  background: var(--ks-frieze) 0 0 / auto 12px repeat-x, var(--sb-color-ink);
+}
+
+/* ---------------------------------------------------------------- Buttons, cards, features */
+:root .sb-btn {
+  border-radius: var(--sb-radius-pill);
+  font-family: var(--sb-font-display);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+:root .sb-btn--primary {
+  --sb-btn-shadow: inset 0 -3px 0 var(--sb-color-accent);
+  transition: var(--sb-transition-colors), transform var(--sb-duration-fast) var(--sb-ease-out);
+}
+
+:root .sb-btn--primary:hover {
+  --sb-btn-shadow: inset 0 -4px 0 var(--sb-color-accent-bright);
+}
+
+/* Pressed: the button sinks and its saffron glaze edge is pushed in */
+:root .sb-btn--primary:active {
+  --sb-btn-bg: var(--sb-color-primary-strong);
+  --sb-btn-bg-hover: var(--sb-color-primary-strong);
+  --sb-btn-shadow: inset 0 -1px 0 var(--sb-color-accent), inset 0 3px 6px rgb(0 0 0 / 0.28);
+  transform: translateY(2px) scale(0.985);
+}
+
+:root .sb-btn--secondary:active {
+  --sb-btn-bg: var(--sb-color-primary-soft);
+  --sb-btn-bg-hover: var(--sb-color-primary-soft);
+}
+
+:root .sb-btn--secondary {
+  --sb-btn-border: var(--sb-color-primary);
+  --sb-btn-fg: var(--sb-color-primary-strong);
+  --sb-btn-border-hover: var(--sb-color-primary);
+  --sb-btn-bg-hover: var(--sb-color-primary-soft);
+}
+
+:root .sb-card--interactive:hover {
+  border-color: var(--sb-color-primary);
+}
+
+/* Eight-point-star medallions */
+:root .sb-feature__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 0;
+  clip-path: var(--ks-star);
+  background: var(--sb-color-primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+:root .sb-feature__icon--accent {
+  background: var(--sb-color-accent);
+  color: var(--sb-color-text);
+}
+
+:root .sb-feature__icon--terracotta {
+  background: var(--sb-color-terracotta);
+  color: #fff;
+}
+
+/* Pointed arches */
+:root :is(.sb-split__media, .hb-chapter__card .sb-card__media) {
+  -webkit-mask: var(--ks-arch) center / 100% 100% no-repeat;
+  mask: var(--ks-arch) center / 100% 100% no-repeat;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* ---------------------------------------------------------------- Home page */
+:root .hb-hero__veil {
+  background: linear-gradient(90deg, rgb(246 249 253 / 0.97) 0%, rgb(246 249 253 / 0.9) 46%, rgb(246 249 253 / 0.35) 76%, rgb(246 249 253 / 0.1) 100%);
+}
+
+:root .hb-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 14px;
+  background: var(--ks-frieze) 0 0 / auto 14px repeat-x;
+}
+
+/* «بغداد» glazed with tilework */
+:root .hb-hero__veil::after {
+  content: 'بغداد' / '';
+  position: absolute;
+  right: 3vw;
+  top: 46%;
+  transform: translateY(-50%);
+  font-family: 'Reem Kufi Variable', 'Reem Kufi', sans-serif;
+  font-size: clamp(5rem, 1rem + 10vw, 13rem);
+  font-weight: 700;
+  line-height: 1.2;
+  direction: rtl;
+  background: var(--ks-tile) 0 0 / 40px 40px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.9;
+  filter: drop-shadow(0 6px 18px rgb(11 29 80 / 0.25));
+}
+
+@media (max-width: 899px) {
+  :root .hb-hero__veil::after {
+    opacity: 0.18;
+  }
+}
+
+:root .hb-hero__stats {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 0;
+  width: 100%;
+  margin-top: 8px;
+  padding: 20px 8px;
+  border: 0;
+  border-radius: var(--sb-radius-xl);
+  background: var(--sb-color-ink);
+  color: var(--sb-color-on-ink);
+  box-shadow: inset 0 0 0 1px rgb(245 196 81 / 0.35), inset 0 0 0 5px var(--sb-color-ink), inset 0 0 0 6px rgb(25 167 165 / 0.45), 0 22px 44px -24px rgb(11 29 80 / 0.65);
+}
+
+/* Faint zellige glaze across the plaque */
+:root .hb-hero__stats::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ks-zellige) 0 0 / 40px 40px;
+  opacity: 0.14;
+}
+
+:root .hb-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-inline: 12px;
+  text-align: center;
+}
+
+:root .hb-hero__stats dt {
+  order: 2;
+  font-size: var(--sb-text-sm);
+  color: var(--sb-color-on-ink-muted);
+}
+
+:root .hb-hero__stats dd {
+  order: 1;
+  margin: 0;
+  font-family: var(--sb-font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--sb-color-accent-bright);
+}
+
+/* Eight-point stars as dividers between the numbers */
+:root .hb-stat:nth-child(even)::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  translate: 0 -50%;
+  background: var(--sb-color-accent);
+  clip-path: var(--ks-star);
+}
+
+@media (min-width: 640px) {
+  :root .hb-hero__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: auto;
+    padding: 22px 12px;
+  }
+
+  :root .hb-stat + .hb-stat::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    translate: 0 -50%;
+    background: var(--sb-color-accent);
+    clip-path: var(--ks-star);
+  }
+}
+
+:root .hb-why__media {
+  --sb-media-ratio: 4 / 4.4;
+}
+
+@media (min-width: 900px) {
+  :root .hb-story__sticky {
+    border: 6px solid var(--sb-color-surface);
+    outline: 2px solid var(--sb-color-primary);
+  }
+}
+
+:root .hb-chapter__num {
+  border: 0;
+  border-radius: 0;
+  width: 30px;
+  height: 30px;
+  clip-path: var(--ks-star);
+  background: var(--sb-color-accent);
+  color: var(--sb-color-text);
+  font-weight: 700;
+}
+
+:root .hb-chapter__title {
+  font-weight: 700;
+}
+
+:root .hb-story__dot[aria-current='true'] {
+  background: var(--sb-color-terracotta);
+}
+
+/* Category tiles as mihrab niches */
+:root .hb-cat {
+  border-bottom: 3px solid var(--cat-color);
+}
+
+:root .hb-cat__pin {
+  width: 60px;
+  height: 72px;
+  border-radius: 999px 999px 8px 8px;
+  background: color-mix(in srgb, var(--cat-color) 13%, #fff);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cat-color) 45%, transparent);
+}
+
+:root .hb-step {
+  border-radius: 999px 999px var(--sb-radius-lg) var(--sb-radius-lg);
+  padding-top: 40px;
+  align-items: center;
+  text-align: center;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(245 196 81 / 0.35);
+}
+
+:root .hb-step__num {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--ks-star);
+  background: var(--sb-color-accent-bright);
+  color: var(--sb-color-ink);
+  font-family: var(--sb-font-display);
+  font-weight: 700;
+}

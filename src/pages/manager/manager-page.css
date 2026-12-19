@@ -174,3 +174,210 @@
     min-height: calc(100vh - 220px);
   }
 }
+
+/* ================================================================ Kashi identity for the console
+   Arched sign-in card on a tiled floor, star medallions on the KPIs, niche-shaped tabs,
+   a glazed cobalt KPI for the active filter and a tile frieze on the detail drawer. */
+
+/* ---------------------------------------------------------------- Sign-in */
+.mg-signin {
+  position: relative;
+  isolation: isolate;
+}
+
+.mg-signin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ks-zellige) 0 0 / 48px 48px;
+  opacity: 0.09;
+}
+
+.mg-signin__card {
+  overflow: hidden;
+  border: 1px solid var(--sb-color-border);
+  border-radius: 50% 50% var(--sb-radius-lg) var(--sb-radius-lg) / 150px 150px var(--sb-radius-lg) var(--sb-radius-lg);
+  box-shadow: 0 0 0 6px var(--sb-color-surface), 0 0 0 7px var(--sb-color-primary-tint), var(--sb-shadow-xl);
+}
+
+/* Tile frieze along the foot of the card */
+.mg-signin__card::after {
+  content: '';
+  display: block;
+  height: 10px;
+  background: var(--ks-frieze) 0 0 / auto 10px repeat-x;
+}
+
+.mg-signin__card .sb-card__body {
+  padding: 64px 36px 32px;
+}
+
+.mg-signin__card .sb-card__body > :is(.mg-signin__icon, h1, h1 + p) {
+  align-self: center;
+  text-align: center;
+}
+
+.mg-signin__card h1 {
+  font-family: var(--sb-font-display);
+  font-weight: 700;
+}
+
+.mg-signin__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 0;
+  clip-path: var(--ks-star);
+  background: var(--sb-color-primary);
+  color: var(--sb-color-accent-bright);
+}
+
+/* ---------------------------------------------------------------- Toolbar, KPIs and tabs */
+.sb-console__toolbar {
+  position: relative;
+  isolation: isolate;
+}
+
+.sb-console__toolbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ks-zellige) 0 0 / 48px 48px;
+  opacity: 0.05;
+}
+
+.sb-console__toolbar .sb-stat {
+  border: 1px solid var(--sb-color-border);
+  background: var(--sb-color-surface);
+  box-shadow: var(--sb-shadow-sm);
+}
+
+.sb-console__toolbar .sb-stat:hover {
+  border-color: var(--stat-color);
+}
+
+.sb-console__toolbar .sb-stat__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  clip-path: var(--ks-star);
+  background: var(--stat-color);
+  color: #fff;
+  box-shadow: none;
+}
+
+.sb-console__toolbar .sb-stat__label {
+  font-family: var(--sb-font-display);
+  font-weight: 600;
+}
+
+.sb-console__toolbar .sb-stat__value {
+  font-family: var(--sb-font-display);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--sb-color-primary-strong);
+}
+
+/* The KPI that filters the list is glazed in cobalt */
+.sb-console__toolbar .sb-stat[aria-pressed='true'] {
+  isolation: isolate;
+  overflow: hidden;
+  border-color: var(--sb-color-ink);
+  background: var(--sb-color-ink);
+  color: var(--sb-color-on-ink);
+  box-shadow: inset 0 0 0 1px rgb(245 196 81 / 0.4), var(--sb-shadow-md);
+}
+
+.sb-console__toolbar .sb-stat[aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ks-zellige) 0 0 / 40px 40px;
+  opacity: 0.16;
+}
+
+.sb-console__toolbar .sb-stat[aria-pressed='true'] :is(.sb-stat__label, .sb-stat__meta) {
+  color: var(--sb-color-on-ink-muted);
+}
+
+.sb-console__toolbar .sb-stat[aria-pressed='true'] .sb-stat__value {
+  color: var(--sb-color-accent-bright);
+}
+
+.sb-console__toolbar .sb-stat[aria-pressed='true'] .sb-stat__icon {
+  background: var(--sb-color-accent-bright);
+  color: var(--sb-color-ink);
+}
+
+.sb-console__toolbar .sb-tabs {
+  gap: 4px;
+  border-bottom: 2px solid var(--sb-color-primary);
+}
+
+.sb-console__toolbar .sb-tab {
+  margin-bottom: 0;
+  padding-inline: 18px;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+  font-family: var(--sb-font-display);
+  font-weight: 600;
+}
+
+.sb-console__toolbar .sb-tab:hover {
+  background: var(--sb-color-primary-soft);
+  color: var(--sb-color-primary-strong);
+}
+
+.sb-console__toolbar .sb-tab[aria-selected='true'] {
+  background: var(--sb-color-primary);
+  color: #fff;
+}
+
+.sb-console__toolbar .sb-tab[aria-selected='true'] > .icon {
+  color: var(--sb-color-accent-bright);
+}
+
+.sb-console__toolbar .sb-tab[aria-selected='true'] .sb-tab__count {
+  background: var(--sb-color-accent-bright);
+  color: var(--sb-color-ink);
+}
+
+/* ---------------------------------------------------------------- List, drawer, legend */
+.mg-list__count {
+  font-family: var(--sb-font-display);
+  color: var(--sb-color-primary);
+}
+
+.sb-console__list .sb-list-row[aria-current='true'] {
+  box-shadow: inset 4px 0 0 var(--sb-color-accent);
+}
+
+.mg-drawer .sb-drawer__header {
+  border-top: 8px solid transparent;
+  background: var(--ks-frieze) 0 0 / auto 8px repeat-x, var(--sb-color-surface);
+  background-origin: border-box;
+}
+
+.mg-drawer .sb-drawer__title {
+  font-family: var(--sb-font-display);
+  font-weight: 700;
+}
+
+.mg-drawer .sb-drawer__section-title {
+  font-family: var(--sb-font-display);
+  color: var(--sb-color-primary);
+}
+
+.mg-map-legend {
+  border: 1px solid var(--sb-color-border);
+  border-radius: var(--sb-radius-pill);
+  padding-inline: 14px;
+}
+
+.mg-shortcuts {
+  background: var(--ks-frieze) 0 0 / auto 5px repeat-x, var(--sb-color-surface);
+  border-top: 0;
+  padding-top: 11px;
+}

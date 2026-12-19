@@ -170,7 +170,7 @@ async function copyText(text: string): Promise<boolean> {
 
 async function sharePoi(poi: Poi, button: HTMLButtonElement): Promise<void> {
   const url = poiDeepLink(poi.id);
-  const data: ShareData = { title: `${poi.name} — ${BRAND.name}`, text: poi.name, url };
+  const data: ShareData = { title: `${poi.name} · ${BRAND.name}`, text: poi.name, url };
   if (typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(data))) {
     try {
       await navigator.share(data);

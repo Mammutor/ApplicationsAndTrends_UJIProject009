@@ -210,7 +210,7 @@ export function mountSubmitForm(container: HTMLElement, options: SubmitFormOptio
     return html`
       <div class="sb-form-section">
         <h2 class="sb-form-section__title">${icon('map-pins', { size: 22 })}What kind of place is it?</h2>
-        <p class="sb-form-section__text">Choose the category that fits best — it decides the symbol on the map.</p>
+        <p class="sb-form-section__text">Pick the category that fits best. It decides the symbol your place gets on the map.</p>
         <div class="sb-field ${errors.category ? 'is-invalid' : ''}" data-field="category">
           <div class="sb-tiles" role="radiogroup" aria-label="Category">
             ${CATEGORIES.map(
@@ -271,7 +271,7 @@ export function mountSubmitForm(container: HTMLElement, options: SubmitFormOptio
         <p class="sb-form-section__text">All of these are optional, but they make the place much more useful for visitors.</p>
         <div class="sb-form-row sb-form-row--2">
           ${field('phone', 'Phone', input('phone', draft.phone, html`type="tel" maxlength="50" autocomplete="tel" dir="ltr" placeholder="+964 7xx xxx xxxx"`), { optional: true, errors })}
-          ${field('email', 'Business e-mail', input('email', draft.email, html`type="email" maxlength="120" dir="ltr" placeholder="info@example.com"`), { optional: true, hint: 'A public contact for the place — not your personal e-mail.', errors })}
+          ${field('email', 'Business e-mail', input('email', draft.email, html`type="email" maxlength="120" dir="ltr" placeholder="info@example.com"`), { optional: true, hint: 'A public contact address for the place. Please do not use your personal e-mail.', errors })}
         </div>
         <div class="sb-form-row sb-form-row--2">
           ${field('website', 'Website or social page', input('website', draft.website, html`type="url" inputmode="url" maxlength="255" dir="ltr" placeholder="https://…"`), { optional: true, errors })}
@@ -366,7 +366,7 @@ export function mountSubmitForm(container: HTMLElement, options: SubmitFormOptio
   }
 
   function reviewRow(label: string, value: string | undefined, step: number): RawHtml {
-    return html`<div class="sf__review-row"><dt>${label}</dt><dd>${value?.trim() ? value : html`<span class="sb-text-muted">—</span>`}</dd><dd class="sf__review-edit"><button type="button" class="sb-btn sb-btn--sm sb-btn--ghost" data-goto="${step}">${icon('pencil', { size: 14 })}Edit</button></dd></div>`;
+    return html`<div class="sf__review-row"><dt>${label}</dt><dd>${value?.trim() ? value : html`<span class="sb-text-muted">Not given</span>`}</dd><dd class="sf__review-edit"><button type="button" class="sb-btn sb-btn--sm sb-btn--ghost" data-goto="${step}">${icon('pencil', { size: 14 })}Edit</button></dd></div>`;
   }
 
   function stepReview(): RawHtml {
@@ -411,7 +411,7 @@ export function mountSubmitForm(container: HTMLElement, options: SubmitFormOptio
         <h2 class="sf__success-title">Thank you! Your place has been submitted.</h2>
         <p class="sb-lead">Reference <strong class="sf__ref">${receipt.reference}</strong></p>
         <ol class="sf__next" role="list">
-          <li><span class="sf__next-dot is-done">${icon('check', { size: 14, strokeWidth: 3 })}</span><div><strong>Submitted</strong><br /><span class="sb-text-muted">Stored privately — not yet visible on the map.</span></div></li>
+          <li><span class="sf__next-dot is-done">${icon('check', { size: 14, strokeWidth: 3 })}</span><div><strong>Submitted</strong><br /><span class="sb-text-muted">Stored privately. It is not visible on the map yet.</span></div></li>
           <li><span class="sf__next-dot is-current">${icon('hourglass', { size: 14 })}</span><div><strong>Review</strong><br /><span class="sb-text-muted">A manager checks the details and may contact you.</span></div></li>
           <li><span class="sf__next-dot">${icon('world', { size: 14 })}</span><div><strong>Published</strong><br /><span class="sb-text-muted">Once approved, the place appears on the public map with its photo.</span></div></li>
         </ol>
@@ -682,7 +682,7 @@ export function mountSubmitForm(container: HTMLElement, options: SubmitFormOptio
         errors = errs;
         stepIndex = i;
         renderStep();
-        toast('Some details are missing — please complete the highlighted step.', { tone: 'warning' });
+        toast('Some details are missing. Please complete the highlighted step.', { tone: 'warning' });
         return;
       }
     }
@@ -720,7 +720,7 @@ export function mountSubmitForm(container: HTMLElement, options: SubmitFormOptio
       render(root, successScreen(receipt));
       root.scrollIntoView({ block: 'start', behavior: 'smooth' });
       options.onSubmitted?.({ id: receipt.id, reference: receipt.reference });
-      toast('Submitted — thank you!', { tone: 'success' });
+      toast('Submitted. Thank you!', { tone: 'success' });
     } catch (err) {
       const msg = err instanceof DataServiceError ? err.message : 'Your place could not be submitted. Please try again.';
       toast(msg, { tone: 'error', timeout: 8000 });

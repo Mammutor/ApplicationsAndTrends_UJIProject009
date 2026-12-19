@@ -314,7 +314,7 @@ function checkEditResult(result: IEditFeatureResult | undefined, action: EditAct
     );
   }
   if (action !== 'add' && /not exist|not found|no feature|missing/i.test(description)) {
-    throw new DataServiceError('This place no longer exists in ArcGIS — another manager may have deleted it.', 'not-found', result.error);
+    throw new DataServiceError('This place no longer exists in ArcGIS. Another manager may have deleted it.', 'not-found', result.error);
   }
   throw new DataServiceError(
     `ArcGIS rejected the ${action === 'add' ? 'submission' : 'change'}${description ? ` (${short(description)})` : ''}.`,
@@ -327,7 +327,7 @@ function checkEditResult(result: IEditFeatureResult | undefined, action: EditAct
 // One layer endpoint (+ optional authentication)
 // ───────────────────────────────────────────────────────────────────────────────
 
-const NOT_FOUND = 'This place no longer exists in ArcGIS — another manager may have deleted it.';
+const NOT_FOUND = 'This place no longer exists in ArcGIS. Another manager may have deleted it.';
 
 class LayerClient {
   private metaPromise: Promise<LayerMeta> | undefined;

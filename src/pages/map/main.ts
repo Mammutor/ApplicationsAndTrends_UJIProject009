@@ -258,8 +258,8 @@ function onSelect(poi: Poi | null): void {
       setPanel(false);
     } else setSheet('closed');
   }
-  if (poi) document.title = `${poi.name} — Salam Baghdad`;
-  else document.title = 'Explore Baghdad — Salam Baghdad';
+  if (poi) document.title = `${poi.name} · Salam Baghdad`;
+  else document.title = 'Explore Baghdad · Salam Baghdad';
 }
 
 // Sheet drag (peek ↔ open ↔ closed)

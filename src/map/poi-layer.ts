@@ -179,7 +179,7 @@ export function addPoiLayer(map: MlMap, options: PoiLayerOptions): PoiLayer {
 
   function layerSpecs(): LayerSpecification[] {
     const theme = themed();
-    const primary = '#0e5a73';
+    const primary = getComputedStyle(document.documentElement).getPropertyValue('--sb-color-primary').trim() || '#0e5a73';
     const specs: LayerSpecification[] = [];
     if (cluster) {
       specs.push(

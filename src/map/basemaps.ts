@@ -52,7 +52,7 @@ const ESRI_REFERENCE_TILES =
 export function satelliteStyle(): StyleSpecification {
   return {
     version: 8,
-    name: 'Salam Baghdad — Satellite',
+    name: 'Salam Baghdad satellite',
     glyphs: GLYPHS_URL,
     sources: {
       'esri-imagery': {
@@ -112,7 +112,7 @@ export const BASEMAPS: Readonly<Record<BasemapId, BasemapDef>> = {
   light: {
     id: 'light',
     label: 'Light',
-    description: 'Muted map — symbols stand out',
+    description: 'Muted map that lets symbols stand out',
     icon: 'sun-high',
     style: 'https://tiles.openfreemap.org/styles/positron',
     attribution: OPENFREEMAP_ATTRIBUTION,

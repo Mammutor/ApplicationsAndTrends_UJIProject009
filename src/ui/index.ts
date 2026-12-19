@@ -7,3 +7,4 @@ export { toast, type ToastOptions, type ToastTone } from './toast';
 export { confirmDialog, type ConfirmDialogOptions, type ConfirmDialogResult } from './dialog';
 export { categoryChip, categoryIcon, newBadge, priceHtml, privateBadge, sourceBadge, starsHtml, statusBadge, visibilityBadge, type CategoryChipOptions } from './badges';
 export { initPage, type InitPageOptions, type PageHandle } from './page';
+export { installPressFeedback } from './press';

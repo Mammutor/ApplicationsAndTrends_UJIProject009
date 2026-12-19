@@ -1,44 +1,42 @@
 /**
- * Brand mark: a map pin carrying an eight-point star (the classic Abbasid geometric motif),
- * teal on light backgrounds, ivory on dark ones. Also saved as public/favicon.svg.
+ * Brand mark: a glazed eight-point tile star (the shamsa of Baghdad's tilework) with a map pin set
+ * in its centre. Cobalt tile, turquoise inlay line, saffron pin. Also saved as public/favicon.svg
+ * (keep the two in sync: `logoMarkSvg(48)` prints the same artwork).
  */
 import { BRAND, ROUTES } from '../lib/brand';
 import { escapeHtml, html, raw, type RawHtml } from '../lib/dom';
 
-/** Eight-point star polygon (points in a 0–100 box). */
-const STAR = [
-  [50, 0], [61.5, 22.3], [85.4, 14.6], [77.7, 38.5], [100, 50], [77.7, 61.5], [85.4, 85.4], [61.5, 77.7],
-  [50, 100], [38.5, 77.7], [14.6, 85.4], [22.3, 61.5], [0, 50], [22.3, 38.5], [14.6, 14.6], [38.5, 22.3],
-] as const;
+/** Outer tile and inlay outlines: the union of two squares, one turned 45°, centred at (24, 24). */
+const TILE = '24.00,0.52 30.88,7.40 40.60,7.40 40.60,17.12 47.48,24.00 40.60,30.88 40.60,40.60 30.88,40.60 24.00,47.48 17.12,40.60 7.40,40.60 7.40,30.88 0.52,24.00 7.40,17.12 7.40,7.40 17.12,7.40';
+const INLAY = '24.00,6.18 29.22,11.40 36.60,11.40 36.60,18.78 41.82,24.00 36.60,29.22 36.60,36.60 29.22,36.60 24.00,41.82 18.78,36.60 11.40,36.60 11.40,29.22 6.18,24.00 11.40,18.78 11.40,11.40 18.78,11.40';
+/** Map pin: head centred at (24, 21.6), radius 7.6, tip at (24, 34.6). */
+const PIN = 'M24 34.6 L18.63 26.97 A7.6 7.6 0 1 1 29.37 26.97 Z';
 
-function starPoints(cx: number, cy: number, r: number): string {
-  return STAR.map(([x, y]) => `${(cx + ((x - 50) / 50) * r).toFixed(2)},${(cy + ((y - 50) / 50) * r).toFixed(2)}`).join(' ');
-}
+const PALETTES = {
+  color: { tile: '#1C3D9E', inlay: '#19A7A5', pin: '#F5C451', hole: '#1C3D9E' },
+  inverse: { tile: '#F2F6FF', inlay: '#19A7A5', pin: '#1C3D9E', hole: '#F5C451' },
+  mono: { tile: 'currentColor', inlay: '#FFFFFF', pin: '#FFFFFF', hole: 'currentColor' },
+} as const;
 
 export interface LogoMarkOptions {
-  /** 'color' (teal pin, gold star) or 'mono' (currentColor). Default 'color'. */
+  /** 'color' (cobalt tile, saffron pin), 'inverse' (for dark backgrounds) or 'mono' (currentColor). Default 'color'. */
   variant?: 'color' | 'mono' | 'inverse';
   title?: string;
   class?: string;
 }
 
-/** The pin+star mark as an SVG string (48×48 viewBox). */
+/** The tile + pin mark as an SVG string (48×48 viewBox). */
 export function logoMarkSvg(size = 32, opts: LogoMarkOptions = {}): string {
-  const variant = opts.variant ?? 'color';
-  const pin = variant === 'color' ? '#0E5A73' : variant === 'inverse' ? '#F4EFE7' : 'currentColor';
-  const pinDark = variant === 'color' ? '#0A4357' : variant === 'inverse' ? '#E1D9CC' : 'currentColor';
-  const star = variant === 'color' ? '#E8BC55' : variant === 'inverse' ? '#0D2230' : '#FFFFFF';
+  const c = PALETTES[opts.variant ?? 'color'];
   const a11y = opts.title ? `role="img" aria-label="${escapeHtml(opts.title)}"` : 'aria-hidden="true" focusable="false"';
   const cls = ['sb-logo__mark', opts.class].filter(Boolean).join(' ');
-  // Teardrop: head centre (24,19.5) r 15.5, tip at (24,46).
-  const path = 'M24 46 L12.9 30.5 A15.5 15.5 0 1 1 35.1 30.5 Z';
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" class="${escapeHtml(cls)}" width="${size}" height="${size}" viewBox="0 0 48 48" ${a11y}>` +
     (opts.title ? `<title>${escapeHtml(opts.title)}</title>` : '') +
-    `<defs><linearGradient id="sbLogoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pin}"/><stop offset="1" stop-color="${pinDark}"/></linearGradient></defs>` +
-    `<path d="${path}" fill="${variant === 'color' ? 'url(#sbLogoG)' : pin}"/>` +
-    `<polygon points="${starPoints(24, 19.5, 9.2)}" fill="${star}"/>` +
-    `<circle cx="24" cy="19.5" r="2.4" fill="${pin}"/>` +
+    `<polygon points="${TILE}" fill="${c.tile}" stroke="${c.tile}" stroke-width="1" stroke-linejoin="round"/>` +
+    `<polygon points="${INLAY}" fill="none" stroke="${c.inlay}" stroke-width="1.5" stroke-linejoin="round"/>` +
+    `<path d="${PIN}" fill="${c.pin}"/>` +
+    `<circle cx="24" cy="21.6" r="2.9" fill="${c.hole}"/>` +
     `</svg>`
   );
 }
@@ -62,5 +60,5 @@ export function logoLockup(opts: LogoLockupOptions = {}): RawHtml {
       opts.arabic === false ? '' : html`<span class="sb-logo__name-ar" lang="ar" dir="rtl">${BRAND.nameAr}</span>`
     }</span>`;
   if (opts.href === null) return html`<span class="sb-logo">${inner}</span>`;
-  return html`<a class="sb-logo" href="${opts.href ?? ROUTES.hub}" aria-label="${BRAND.name} — home">${inner}</a>`;
+  return html`<a class="sb-logo" href="${opts.href ?? ROUTES.hub}" aria-label="${BRAND.name}, home">${inner}</a>`;
 }

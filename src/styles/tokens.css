@@ -5,8 +5,8 @@
  * fallback, e.g. `color: var(--sb-color-primary, #0E5A73)`. Rename nothing; add freely.
  * Full guide: docs/DESIGN_SYSTEM.md.
  *
- * Palette: deep Tigris teal (primary), Kadhimiya gold (accent), Abbasid brick terracotta,
- * sand/ivory surfaces and dark ink text. All text pairs are validated at >= 4.5:1, and
+ * Palette "Kashi" (glazed shrine tilework): cobalt (primary), saffron (accent), turquoise (the
+ * --sb-color-terracotta slot: the third brand colour), white-glaze surfaces and deep cobalt ink. All text pairs are validated at >= 4.5:1, and
  * control borders, focus rings and pin colors at >= 3:1 (see the report in DESIGN_SYSTEM.md).
  *
  * BREAKPOINTS (custom properties cannot be used inside @media, so they are documented here;
@@ -26,9 +26,8 @@
     /* ---------------------------------------------------------------- Typography */
     --sb-font-sans: 'Inter Variable', 'Inter', 'Noto Kufi Arabic Variable', ui-sans-serif, system-ui, -apple-system,
       'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --sb-font-display: var(--sb-font-sans); /* minimal: one typeface everywhere */
-    --sb-font-arabic: 'Noto Kufi Arabic Variable', 'Noto Kufi Arabic', 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI',
-      Tahoma, sans-serif;
+    --sb-font-display: 'Reem Kufi Variable', 'Reem Kufi', var(--sb-font-sans); /* headings: geometric Kufic, Latin + Arabic */
+    --sb-font-arabic: 'Reem Kufi Variable', 'Reem Kufi', 'Noto Kufi Arabic Variable', 'Geeza Pro', sans-serif;
     --sb-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
     /* Type scale: rem based (16px root). Fluid steps use clamp(min, preferred, max). */
@@ -48,8 +47,8 @@
     --sb-weight-medium: 500;
     --sb-weight-semibold: 600;
     --sb-weight-bold: 700;
-    --sb-weight-heading: 600; /* Inter headings */
-    --sb-weight-display: 600; /* Inter display */
+    --sb-weight-heading: 650; /* Inter headings */
+    --sb-weight-display: 700; /* Inter display */
 
     --sb-leading-none: 1;
     --sb-leading-tight: 1.12;
@@ -58,48 +57,48 @@
     --sb-leading-relaxed: 1.65;
     --sb-leading-arabic: 1.85; /* Kufi has tall ascenders and descenders */
 
-    --sb-tracking-tighter: -0.035em; /* display */
-    --sb-tracking-tight: -0.02em; /* headings */
+    --sb-tracking-tighter: -0.015em; /* display */
+    --sb-tracking-tight: -0.005em; /* headings */
     --sb-tracking-normal: 0;
     --sb-tracking-wide: 0.04em;
     --sb-tracking-caps: 0.14em; /* eyebrows, uppercase labels */
 
     /* ---------------------------------------------------------------- Brand colors (contract) */
-    --sb-color-primary: #0e5a73; /* Tigris teal */
-    --sb-color-primary-strong: #0a4357;
-    --sb-color-primary-soft: #e3f1f4;
-    --sb-color-accent: #c9971c; /* Kadhimiya gold */
-    --sb-color-accent-soft: #f8eed3;
-    --sb-color-terracotta: #b5532e; /* Abbasid brick */
+    --sb-color-primary: #1c3d9e; /* cobalt */
+    --sb-color-primary-strong: #132b73;
+    --sb-color-primary-soft: #e4eaf8;
+    --sb-color-accent: #e3a21a; /* saffron */
+    --sb-color-accent-soft: #fcf0d2;
+    --sb-color-terracotta: #0f8b8b; /* turquoise: the third brand colour (slot name kept for the contract) */
 
     /* Brand extras */
-    --sb-color-primary-hover: #0c4f65;
-    --sb-color-primary-tint: #c4e1e8; /* borders/rings on primary-soft */
-    --sb-color-accent-strong: #a87a12; /* gold icons/borders on light bg (3.9:1 on white) */
-    --sb-color-accent-text: #80600f; /* gold TEXT on light bg (>= 4.5:1 incl. accent-soft) */
-    --sb-color-accent-bright: #e8bc55; /* gold on dark (ink / primary) */
-    --sb-color-terracotta-soft: #f7e6de;
-    --sb-color-terracotta-text: #a84b28;
+    --sb-color-primary-hover: #17338a;
+    --sb-color-primary-tint: #bfcdee; /* borders/rings on primary-soft */
+    --sb-color-accent-strong: #a87405; /* gold icons/borders on light bg (3.9:1 on white) */
+    --sb-color-accent-text: #775300; /* gold TEXT on light bg (>= 4.5:1 incl. accent-soft) */
+    --sb-color-accent-bright: #f5c451; /* gold on dark (ink / primary) */
+    --sb-color-terracotta-soft: #d9f1ef;
+    --sb-color-terracotta-text: #0a6767;
 
     /* ---------------------------------------------------------------- Neutrals (contract) */
-    --sb-color-bg: #fafaf8; /* near-white page background */
+    --sb-color-bg: #f6f9fd; /* white glaze */
     --sb-color-surface: #ffffff;
-    --sb-color-surface-2: #f3f2ee; /* quiet sand */
-    --sb-color-border: #e4e2dc;
-    --sb-color-text: #18232d; /* ink */
-    --sb-color-text-muted: #5c6873;
+    --sb-color-surface-2: #eaf1f9; /* pale glaze */
+    --sb-color-border: #d4dfee;
+    --sb-color-text: #0f1c3a; /* ink */
+    --sb-color-text-muted: #47566f;
     --sb-color-text-inverse: #ffffff;
 
     /* Neutral extras */
-    --sb-color-surface-3: #e9e7e1; /* pressed sand, skeleton base */
-    --sb-color-surface-hover: #f7f6f3; /* row hover on white */
-    --sb-color-border-subtle: #eeece8; /* hairline dividers */
-    --sb-color-border-strong: #8f8b84; /* form-control borders: >= 3:1 on white and ivory */
-    --sb-color-text-subtle: #66707b; /* placeholders: >= 4.6:1 on white and ivory */
-    --sb-color-ink: #0d2230; /* dark sections, footer, toasts */
-    --sb-color-ink-2: #13303f;
-    --sb-color-on-ink: #f4efe7;
-    --sb-color-on-ink-muted: #a8b7c1;
+    --sb-color-surface-3: #dbe6f3; /* pressed sand, skeleton base */
+    --sb-color-surface-hover: #f2f6fc; /* row hover on white */
+    --sb-color-border-subtle: #e5edf7; /* hairline dividers */
+    --sb-color-border-strong: #7a89a2; /* form-control borders: >= 3:1 on white and ivory */
+    --sb-color-text-subtle: #56657f; /* placeholders: >= 4.6:1 on white and ivory */
+    --sb-color-ink: #0b1d50; /* dark sections, footer, toasts */
+    --sb-color-ink-2: #12296b;
+    --sb-color-on-ink: #f2f6ff;
+    --sb-color-on-ink-muted: #adbbe0;
 
     /* ---------------------------------------------------------------- Feedback (contract) */
     --sb-color-success: #1f9254;
@@ -123,8 +122,8 @@
     --sb-color-info-text: #1556a8;
 
     /* Focus indicator (>= 3:1 against bg, surface and surface-2) */
-    --sb-color-focus: #0f6e8c;
-    --sb-color-focus-on-dark: #f2c14e;
+    --sb-color-focus: #1c3d9e;
+    --sb-color-focus-on-dark: #f5c451;
     --sb-focus-ring-width: 2px;
     --sb-focus-ring-offset: 2px;
     /* Box-shadow ring for elements whose outline would be clipped (overflow hidden, inset rows) */
@@ -132,22 +131,22 @@
     --sb-focus-halo: 0 0 0 4px color-mix(in srgb, var(--sb-color-primary, #0e5a73) 18%, transparent);
 
     /* Overlays */
-    --sb-color-scrim: rgb(13 34 48 / 0.46);
-    --sb-color-selection: #f1dfae;
+    --sb-color-scrim: rgb(11 29 80 / 0.5);
+    --sb-color-selection: #fbe3a6;
 
     /* ---------------------------------------------------------------- Radii (contract) */
     --sb-radius-xs: 2px;
-    --sb-radius-sm: 4px;
-    --sb-radius-md: 6px;
-    --sb-radius-lg: 8px;
-    --sb-radius-xl: 10px;
+    --sb-radius-sm: 6px;
+    --sb-radius-md: 10px;
+    --sb-radius-lg: 14px;
+    --sb-radius-xl: 20px;
     --sb-radius-pill: 999px;
 
     /* ---------------------------------------------------------------- Shadows (warm ink tint) */
-    --sb-shadow-sm: 0 1px 2px rgb(24 35 45 / 0.04);
-    --sb-shadow-md: 0 1px 2px rgb(24 35 45 / 0.04), 0 4px 12px -6px rgb(24 35 45 / 0.08);
-    --sb-shadow-lg: 0 2px 6px -2px rgb(24 35 45 / 0.06), 0 12px 28px -12px rgb(24 35 45 / 0.14);
-    --sb-shadow-xl: 0 4px 12px -4px rgb(13 34 48 / 0.1), 0 24px 48px -20px rgb(13 34 48 / 0.24);
+    --sb-shadow-sm: 0 1px 2px rgb(11 29 80 / 0.06);
+    --sb-shadow-md: 0 1px 2px rgb(11 29 80 / 0.06), 0 8px 20px -10px rgb(11 29 80 / 0.2);
+    --sb-shadow-lg: 0 2px 6px -2px rgb(11 29 80 / 0.08), 0 18px 36px -16px rgb(11 29 80 / 0.3);
+    --sb-shadow-xl: 0 4px 12px -4px rgb(11 29 80 / 0.12), 0 28px 56px -22px rgb(11 29 80 / 0.38);
     --sb-shadow-inset: none;
     --sb-shadow-primary: none;
 
@@ -201,12 +200,19 @@
       box-shadow var(--sb-duration-base) var(--sb-ease-out);
 
     /* ---------------------------------------------------------------- Glass (floating map panels) */
-    --sb-glass-bg: #ffffff; /* minimal: solid panels, no frosted glass */
+    --sb-glass-bg: #ffffff; /* solid panels, no frosted glass */
     --sb-glass-bg-strong: #ffffff;
     --sb-glass-bg-dark: rgb(13 34 48 / 0.92);
-    --sb-glass-border: var(--sb-color-border, #e4e2dc);
+    --sb-glass-border: #d4dfee;
     --sb-glass-blur: 0px;
     --sb-glass-shadow: 0 1px 2px rgb(13 34 48 / 0.05), 0 6px 16px -10px rgb(13 34 48 / 0.16);
+
+    /* ---------------------------------------------------------------- Kashi ornaments (tilework) */
+    --ks-frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Crect width='28' height='10' fill='%231c3d9e'/%3E%3Cpath d='M14 .8l1.4 2.8L18.2 5l-2.8 1.4L14 9.2l-1.4-2.8L9.8 5l2.8-1.4z' fill='%23fff'/%3E%3Cpath d='M-3 5l3-3 3 3-3 3zM25 5l3-3 3 3-3 3z' fill='%2319a7a5'/%3E%3Ccircle cx='14' cy='5' r='1.1' fill='%23e3a21a'/%3E%3C/svg%3E");
+    --ks-zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cdefs%3E%3Cg id='s'%3E%3Crect x='-8' y='-8' width='16' height='16'/%3E%3Crect x='-8' y='-8' width='16' height='16' transform='rotate(45)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' x='24' y='24' fill='%231c3d9e'/%3E%3Cg fill='%230f8b8b'%3E%3Cuse href='%23s'/%3E%3Cuse href='%23s' x='48'/%3E%3Cuse href='%23s' y='48'/%3E%3Cuse href='%23s' x='48' y='48'/%3E%3C/g%3E%3Cg fill='%23e3a21a'%3E%3Cpath d='M24-4l4 4-4 4-4-4zM24 44l4 4-4 4-4-4zM-4 24l4-4 4 4-4 4zM44 24l4-4 4 4-4 4z'/%3E%3C/g%3E%3C/svg%3E");
+    --ks-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231c3d9e'/%3E%3Cdefs%3E%3Cg id='s'%3E%3Crect x='-7' y='-7' width='14' height='14'/%3E%3Crect x='-7' y='-7' width='14' height='14' transform='rotate(45)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' x='20' y='20' fill='%23fff'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23e3a21a'/%3E%3Cg fill='%2319a7a5'%3E%3Cuse href='%23s'/%3E%3Cuse href='%23s' x='40'/%3E%3Cuse href='%23s' y='40'/%3E%3Cuse href='%23s' x='40' y='40'/%3E%3C/g%3E%3C/svg%3E");
+    --ks-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V42C0 20 30 9 50 0c20 9 50 20 50 42v58z'/%3E%3C/svg%3E");
+    --ks-star: polygon(50% 0%, 61.5% 22.3%, 85.4% 14.6%, 77.7% 38.5%, 100% 50%, 77.7% 61.5%, 85.4% 85.4%, 61.5% 77.7%, 50% 100%, 38.5% 77.7%, 14.6% 85.4%, 22.3% 61.5%, 0% 50%, 22.3% 38.5%, 14.6% 14.6%, 38.5% 22.3%);
 
     /* ---------------------------------------------------------------- Categories & status
        Defaults mirror src/lib/categories.ts (the single source of truth). applyThemeVars() in

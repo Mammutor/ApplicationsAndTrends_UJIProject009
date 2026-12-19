@@ -50,7 +50,7 @@ export function mountSiteFooter(target: HTMLElement): void {
           </div>
           <div class="sb-footer__bottom">
             <span>© ${year} ${BRAND.name}</span>
-            <span lang="ar" dir="rtl">${BRAND.nameAr} — ${'دليلك إلى مدينة السلام'}</span>
+            <span lang="ar" dir="rtl">${BRAND.nameAr} · ${'دليلك إلى مدينة السلام'}</span>
           </div>
         </div>
       </footer>`,

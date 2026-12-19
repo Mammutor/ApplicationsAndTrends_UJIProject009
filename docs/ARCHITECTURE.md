@@ -222,10 +222,10 @@ OpenFreeMap / OpenMapTiles; Esri for satellite imagery; Wikimedia Commons photo 
 
 ## 9. Visual design direction
 
-Warm, modern, trustworthy. Palette inspired by Baghdad: deep Tigris teal/lapis (primary), Abbasid brick
-terracotta, Kadhimiya gold (accent), sand/ivory backgrounds, dark ink text. Generous whitespace, 12–16 px radii,
-soft shadows, glassy floating panels over the map. Inter for UI, Fraunces for display headings, Noto Kufi Arabic
-for Arabic text (`:lang(ar)` / `dir="rtl"`). Category colors come from `categories.ts` (white glyph on color).
+Kashi, the glazed tilework of Baghdad's shrines: cobalt (primary), saffron (accent), turquoise (third colour),
+white-glaze surfaces and deep cobalt ink. Ornaments include a tile frieze, zellige patterns, pointed arches and
+eight-point-star medallions. Reem Kufi sets display headings and Arabic text, and Inter sets UI and body text.
+Details are in `docs/DESIGN_SYSTEM.md`. Category colors come from `categories.ts` (white glyph on color).
 Status colors from `STATUS_META`. Basemap default **OpenFreeMap Positron** (light, muted → colored pins pop).
 
 ## 10. Engineering rules (all modules)

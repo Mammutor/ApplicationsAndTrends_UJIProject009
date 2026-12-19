@@ -34,6 +34,6 @@ render(
 mountSubmitForm(qs('#submit-form'), {
   variant: 'page',
   onSubmitted: () => {
-    document.title = 'Thank you — Salam Baghdad';
+    document.title = 'Thank you · Salam Baghdad';
   },
 });

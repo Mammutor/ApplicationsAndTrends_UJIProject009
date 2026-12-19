@@ -55,16 +55,16 @@ render(
       <div class="sb-container hb-hero__inner">
         <p class="sb-eyebrow">${BRAND.nameAr} · Community-curated guide</p>
         <h1 class="sb-display-1" id="hero-title">Discover the <em>City of Peace</em></h1>
-        <p class="sb-lead hb-hero__lead">Hotels, hostels, tea houses, masgouf restaurants, Abbasid monuments and riverside parks — Baghdad's places worth visiting, on one beautiful map. Curated by the people who know the city.</p>
+        <p class="sb-lead hb-hero__lead">Where do you sleep, eat and wander in Baghdad? Hotels, hostels, tea houses, masgouf grills, Abbasid monuments and riverside parks share one map, curated by the people who know the city best.</p>
         <div class="sb-cluster sb-cluster--lg">
           <a class="sb-btn sb-btn--primary sb-btn--lg" href="${ROUTES.map}">${icon('map-2', { size: 20 })}Explore the map</a>
           <a class="sb-btn sb-btn--secondary sb-btn--lg" href="#join">${icon('map-pin-plus', { size: 20 })}Add your place</a>
         </div>
         <dl class="hb-hero__stats" id="hero-stats" aria-label="Live numbers">
-          <div><dt>Places on the map</dt><dd data-stat="total">—</dd></div>
-          <div><dt>Hotels &amp; stays</dt><dd data-stat="stay">—</dd></div>
-          <div><dt>Cafés &amp; restaurants</dt><dd data-stat="eat">—</dd></div>
-          <div><dt>Heritage &amp; culture</dt><dd data-stat="culture">—</dd></div>
+          <div class="hb-stat"><dt>Places on the map</dt><dd data-stat="total">0</dd></div>
+          <div class="hb-stat"><dt>Hotels &amp; stays</dt><dd data-stat="stay">0</dd></div>
+          <div class="hb-stat"><dt>Cafés &amp; restaurants</dt><dd data-stat="eat">0</dd></div>
+          <div class="hb-stat"><dt>Heritage &amp; culture</dt><dd data-stat="culture">0</dd></div>
         </dl>
       </div>
     </section>
@@ -78,7 +78,7 @@ render(
             <h2 class="sb-section__title" id="why-title">Thirteen centuries on the <em>Tigris</em></h2>
             <div class="sb-prose">
               <p>Baghdad was founded in 762 CE by the Abbasid caliph al-Mansur as <strong>Madinat al-Salam</strong>, the City of Peace. Its famous Round City grew within a few decades into one of the largest cities in the world and the heart of the Islamic Golden Age: scholars at the House of Wisdom translated Greek, Persian and Indian science, and the <em>One Thousand and One Nights</em> immortalised its bazaars and palaces.</p>
-              <p>Today the capital of Iraq is home to more than seven million people. Between the Mustansiriya madrasa, the gilded domes of Kadhimiya, the booksellers of Al-Mutanabbi Street and the fish grilled over open fires on Abu Nuwas Street, visitors find a city that is rediscovering its role as a destination — and a community eager to show it to them.</p>
+              <p>Today the capital of Iraq is home to more than seven million people. Between the Mustansiriya madrasa, the gilded domes of Kadhimiya, the booksellers of Al-Mutanabbi Street and the fish grilled over open fires on Abu Nuwas Street, visitors find a city rediscovering its role as a destination. Its people are eager to show it off.</p>
             </div>
             <a class="sb-btn sb-btn--secondary" href="#story">${icon('book-2', { size: 18 })}Take the city tour</a>
           </div>
@@ -152,8 +152,8 @@ render(
         </div>
         <div class="sb-grid sb-grid--3">
           ${feature('compass', 'Trustworthy for visitors', 'Every place is reviewed before it goes live and selected for what matters to visitors. No spam, no closed venues.')}
-          ${feature('building-store', 'Free visibility for businesses', 'A listing with your photo, hours, phone and website, found by travellers planning their trip — at no cost.', 'accent')}
-          ${feature('language', 'Arabic and English', 'Names are shown in both scripts, and the map renders Arabic labels natively — useful for locals and visitors alike.', 'terracotta')}
+          ${feature('building-store', 'Free visibility for businesses', 'Travellers planning their trip find your photo, hours, phone and website. The listing costs nothing.', 'accent')}
+          ${feature('language', 'Arabic and English', 'Every name appears in both scripts, and the map renders Arabic labels natively. Locals and visitors read it equally well.', 'terracotta')}
           ${feature('world', 'No app to install', 'The map runs in any browser, on phones as well as laptops. Open the link and start exploring.')}
           ${feature('device-floppy', 'Keeps improving', 'Our team keeps details up to date, and anyone can propose new places at any time. The map grows with the city.', 'accent')}
           ${feature('share', 'Share any place', 'Every place has its own link and directions button, ready to send to a friend or a guest.', 'terracotta')}
@@ -184,7 +184,7 @@ render(
           ${faq('Where does the data come from?', html`Our listings build on open map data from <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, selected for what matters to visitors, and on places proposed by our community. Full credits are in the footer of every page.`)}
           ${faq('Is my submission public immediately?', 'No. Our team reviews every new proposal first. Your place appears on the public map once it is approved.')}
           ${faq('Who sees my contact details?', 'Only our review team. Your name, e-mail and phone are never shown on the public map.')}
-          ${faq('Something on the map is wrong. What can I do?', html`Submit the place again with the corrected details and mention the problem in the description — our team will fix it. For places from OpenStreetMap you can also edit the source data at <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">openstreetmap.org</a>.`)}
+          ${faq('Something on the map is wrong. What can I do?', html`Submit the place again with the corrected details and mention the problem in the description. Our team will fix it. For places from OpenStreetMap you can also edit the source data at <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">openstreetmap.org</a>.`)}
           ${faq('Is the app free?', 'Yes. The map and the website are free to use, and listing a place is free as well.')}
         </div>
       </div>

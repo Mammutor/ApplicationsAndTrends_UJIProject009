@@ -56,7 +56,84 @@
   }
 
   .sb-btn:active {
-    transform: none;
+    transform: translateY(1px) scale(0.98);
+  }
+
+  /* ---------------------------------------------------------------- Press feedback (src/ui/press.ts)
+     A ripple from the press point plus a short outline pulse, so a click always shows. */
+  .sb-press {
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .sb-press__wave {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0;
+    transform: scale(0);
+    animation: sb-press-wave 650ms cubic-bezier(0.2, 0.6, 0.35, 1) forwards;
+  }
+
+  /* A white glaze shine on solid buttons; the saffron pulse ring frames it */
+  .sb-btn--primary .sb-press__wave {
+    background: #fff;
+  }
+
+  :where(.sb-btn, .sb-chip, .sb-tab, button.sb-stat) > :where(:not(.sb-press)) {
+    position: relative;
+    z-index: 1;
+  }
+
+  :is(.sb-btn, .sb-chip, .sb-tab, button.sb-stat).is-pressed {
+    animation: sb-press-pulse 560ms cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+
+  @keyframes sb-press-wave {
+    0% {
+      transform: scale(0);
+      opacity: 0.45;
+    }
+
+    55% {
+      opacity: 0.32;
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sb-press-pulse {
+    0% {
+      outline: 3px solid color-mix(in srgb, var(--sb-color-accent, #e3a21a) 85%, transparent);
+      outline-offset: 0;
+    }
+
+    100% {
+      outline: 3px solid color-mix(in srgb, var(--sb-color-accent, #e3a21a) 0%, transparent);
+      outline-offset: 9px;
+    }
+  }
+
+  /* Reduced motion: no ripple or movement, a brief tint instead */
+  @media (prefers-reduced-motion: reduce) {
+    .sb-btn:active {
+      transform: none;
+    }
+
+    .sb-press {
+      display: none;
+    }
+
+    :is(.sb-btn, .sb-chip, .sb-tab, button.sb-stat).is-pressed {
+      filter: brightness(0.9) saturate(1.2);
+    }
   }
 
   .sb-btn > .icon {

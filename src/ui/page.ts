@@ -7,6 +7,7 @@ import type { RouteId } from '../lib/brand';
 import { html, qs, toElement } from '../lib/dom';
 import { mountSiteFooter } from './footer';
 import { mountSiteHeader, type HeaderVariant, type SiteHeaderHandle, type SiteHeaderOptions } from './header';
+import { installPressFeedback } from './press';
 import { applyThemeVars } from './theme';
 
 export interface InitPageOptions {
@@ -27,6 +28,7 @@ export interface PageHandle {
 
 export function initPage(opts: InitPageOptions): PageHandle {
   applyThemeVars();
+  installPressFeedback();
   const main = qs<HTMLElement>('#app');
   main.setAttribute('tabindex', '-1');
   main.setAttribute('role', 'main');

@@ -4,7 +4,7 @@ export const BRAND = {
   nameAr: 'سلام بغداد',
   tagline: 'Discover the City of Peace',
   description:
-    'A community-curated guide to Baghdad: hotels, hostels, cafés, restaurants, heritage sites and more — on one beautiful map.',
+    'A community-curated guide to Baghdad: hotels, hostels, cafés, restaurants, heritage sites and more, all on one map.',
   /** Public contact for businesses (placeholder — replace before going live). */
   contactEmail: 'hello@salam-baghdad.example',
 } as const;

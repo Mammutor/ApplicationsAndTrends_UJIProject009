@@ -8,17 +8,18 @@
  * is on screen.
  *
  *   Inter Variable             -> UI and body text          (--sb-font-sans)
- *   (display headings also use Inter: --sb-font-display aliases --sb-font-sans)
- *   Noto Kufi Arabic Variable  -> Arabic names and text     (--sb-font-arabic)
+ *   Reem Kufi Variable         -> display headings, buttons  (--sb-font-display, Latin + Arabic)
+ *   Noto Kufi Arabic Variable  -> fallback for Arabic body text
  *
  */
 @layer sb.reset, sb.tokens, sb.base, sb.layout, sb.components, sb.utilities, sb.motion;
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource-variable/noto-kufi-arabic/wght.css';
+@import '@fontsource-variable/reem-kufi/wght.css';
 
 /*
- * Arabic: any element in Arabic (lang="ar" or inside it) or right-to-left text uses Noto Kufi
- * Arabic. Typographic tweaks (line height, no letter-spacing) live in base.css.
+ * Arabic: any element in Arabic (lang="ar" or inside it) or right-to-left text uses Reem Kufi
+ * (--sb-font-arabic), falling back to Noto Kufi Arabic. Typographic tweaks (line height, no letter-spacing) live in base.css.
  */
 @layer sb.base {
   :lang(ar),

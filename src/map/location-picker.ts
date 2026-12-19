@@ -184,7 +184,7 @@ export function createLocationPicker(container: HTMLElement, options: LocationPi
         setBusy(locateBtn, false);
         const next = { lon: Number(pos.coords.longitude.toFixed(6)), lat: Number(pos.coords.latitude.toFixed(6)) };
         if (!isInBaghdad(next.lon, next.lat)) {
-          options.onInvalid?.(next, 'You seem to be outside Baghdad — the pin stays where it is. Click the map to place it.');
+          options.onInvalid?.(next, 'That spot seems to be outside Baghdad, so the pin stays where it is. Click inside the city to place it.');
           return;
         }
         commit(next, { fly: true });

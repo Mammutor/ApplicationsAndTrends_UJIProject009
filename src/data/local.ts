@@ -267,7 +267,7 @@ interface Resolved {
   record: StoredRecord | null;
 }
 
-const NOT_FOUND = 'This place no longer exists — it may have been deleted in another tab.';
+const NOT_FOUND = 'This place no longer exists. It may have been deleted in another tab.';
 
 class DemoBackend {
   private readonly storage: KeyValueStorage;

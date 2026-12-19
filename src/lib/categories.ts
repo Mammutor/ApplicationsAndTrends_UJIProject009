@@ -141,7 +141,7 @@ export const CATEGORIES: readonly CategoryDef[] = [
     icon: 'map-pin',
     color: '#636E7A',
     group: 'other',
-    osmTags: '—',
+    osmTags: 'none',
   },
 ];
 
@@ -173,7 +173,7 @@ export const STATUS_META: Readonly<Record<PoiStatus, StatusMeta>> = {
   pending: {
     id: 'pending',
     label: 'Pending review',
-    visibility: 'Not public — waiting for review',
+    visibility: 'Not public: waiting for review',
     isPublic: false,
     icon: 'hourglass',
     color: '#B86E00',
@@ -181,7 +181,7 @@ export const STATUS_META: Readonly<Record<PoiStatus, StatusMeta>> = {
   approved: {
     id: 'approved',
     label: 'Published',
-    visibility: 'Public — visible in the touristic app',
+    visibility: 'Public and visible in the touristic app',
     isPublic: true,
     icon: 'world',
     color: '#1F9254',
@@ -189,7 +189,7 @@ export const STATUS_META: Readonly<Record<PoiStatus, StatusMeta>> = {
   rejected: {
     id: 'rejected',
     label: 'Rejected',
-    visibility: 'Not public — rejected',
+    visibility: 'Not public: rejected',
     isPublic: false,
     icon: 'circle-x',
     color: '#C93A3A',

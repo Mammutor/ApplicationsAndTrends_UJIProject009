@@ -105,7 +105,7 @@ export interface MapHandle {
 export function fallbackStyle(): StyleSpecification {
   return {
     version: 8,
-    name: 'Salam Baghdad — offline',
+    name: 'Salam Baghdad offline',
     glyphs: GLYPHS_URL,
     sources: {},
     layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#eef0eb' } }],
@@ -212,7 +212,7 @@ export function createMapSync(container: HTMLElement | string, options: CreateMa
     // Attaching an 'error' listener silences MapLibre's default console output: keep it visible.
     console.error('[map]', e.error?.message ?? e.error ?? ev);
     if (styleUrl && !e.sourceId && e.error?.url === styleUrl && !map.isStyleLoaded()) {
-      console.warn('[map] basemap style could not be loaded — using the offline fallback style.');
+      console.warn('[map] basemap style could not be loaded, so the offline fallback style is used.');
       map.setStyle(fallbackStyle(), { diff: false, transformStyle: (prev, next) => transformBasemapStyle(basemap, prev, next) });
     }
   };

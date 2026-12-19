@@ -1,20 +1,42 @@
-# Design system
+# Design system: Kashi
 
-Minimal and quiet: one typeface, flat surfaces, hairline borders, small radii and almost no
-shadow. The eight-point-star lattice (`.sb-section--pattern`) is the one ornament. The palette:
-- deep **Tigris teal** (`--sb-color-primary #0E5A73`), the primary colour;
-- **Kadhimiya gold** accents (`--sb-color-accent #C9971C`);
-- **Abbasid brick** terracotta (`--sb-color-terracotta`);
-- near-white and quiet sand surfaces;
-- ink-coloured text.
+The look comes from **kashi** (كاشي), the glazed tilework of Baghdad's shrines and the courtyards of
+Kadhimiya. It is bright and geometric. The colours:
+- **cobalt** (`--sb-color-primary #1C3D9E`), the primary colour;
+- **saffron** accents (`--sb-color-accent #E3A21A`);
+- **turquoise** as the third brand colour. It uses the `--sb-color-terracotta*` slot, whose name stays for the token contract;
+- white-glaze surfaces;
+- deep cobalt ink for text, dark sections and the footer.
 
-Typography: Inter for everything, display headings included (`<em>` inside them is set in the
-muted text colour, not italic), Noto Kufi Arabic for anything `lang="ar"` or `dir="rtl"`. Fonts are
-self-hosted. Avoid gradients, frosted glass and uppercase letter-spaced labels.
+Typography: Reem Kufi, a geometric Kufic face with matching Latin, sets display headings, buttons, tabs
+and Arabic text. Inter sets body and UI text. Noto Kufi Arabic is the fallback for Arabic body text.
+All fonts are self-hosted. Reem Kufi sets words close together, so display text gets
+`word-spacing: 0.1em`.
+
+The ornaments live in `src/styles/kashi.css`, and each has a token in `tokens.css`:
+- `--ks-frieze` is a tile strip. It runs under the header, along the sand and ink sections, above the footer and on the drawer.
+- `--ks-zellige` is the star tessellation behind `.sb-section--pattern`, the sign-in floor and the console toolbar.
+- `--ks-tile` is a full-colour tile. It fills «بغداد» in the hero, through `background-clip: text`.
+- `--ks-arch` is a pointed-arch mask for `.sb-split__media` and the tour cards.
+- `--ks-star` is an eight-point-star `clip-path` for feature icons, KPI icons, step numbers and eyebrows.
+
+`kashi.css` is unlayered and every selector starts with `:root`, so it wins over the layered components.
+Most components only read tokens, so new UI picks up the look without extra rules.
+
+Logo (`src/ui/logo.ts`, `public/favicon.svg`): a cobalt eight-point tile star with a turquoise inlay
+line and a saffron map pin in its centre.
+
+Press feedback (`src/ui/press.ts`, installed by `initPage()`): on press, `.sb-btn`, `.sb-chip`, `.sb-tab` and
+`button.sb-stat` show a ripple from the press point and a short saffron outline pulse. The primary
+button also sinks and its saffron glaze edge is pushed in. With `prefers-reduced-motion` there is no
+movement, only a short tint.
+
+Copy: write short sentences and do not join them with an em dash. Use a full stop, a colon or a comma
+instead. En dashes stay in ranges ("Mon–Sun", "09:00–23:00"), and page titles use " · ".
 
 Import once per page: `initPage()` from `src/ui` imports `src/styles/index.css`, applies the
-category colours and mounts the header and footer. All rules live in cascade layers, so a page's
-own CSS always wins.
+category colours, installs the press feedback and mounts the header and footer. The base rules live in
+cascade layers, so a page's own CSS wins over them.
 
 ## Tokens (`src/styles/tokens.css`)
 

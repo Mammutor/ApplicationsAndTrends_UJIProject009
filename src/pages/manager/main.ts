@@ -56,7 +56,7 @@ function renderSignIn(error?: string): void {
                   <div class="sb-field">
                     <label class="sb-field__label" for="mg-code">Passcode</label>
                     <input class="sb-input" id="mg-code" name="passcode" type="password" autocomplete="off" required />
-                    ${cfg.isDefaultPasscode ? html`<p class="sb-field__hint">Demo mode — the passcode is <code>${cfg.managerDemoPasscode}</code>. Set <code>MANAGER_DEMO_PASSCODE</code> to change it. Real access control is enforced by ArcGIS Online when the app is connected to it.</p>` : ''}
+                    ${cfg.isDefaultPasscode ? html`<p class="sb-field__hint">Demo mode uses the passcode <code>${cfg.managerDemoPasscode}</code>. Set <code>MANAGER_DEMO_PASSCODE</code> to change it. Real access control is enforced by ArcGIS Online when the app is connected to it.</p>` : ''}
                   </div>
                   <button type="submit" class="sb-btn sb-btn--primary sb-btn--block">${icon('lock-open', { size: 18 })}Enter the console</button>
                 </form>`
@@ -275,7 +275,7 @@ async function startConsole(session: ManagerSession): Promise<void> {
       frag.append(li);
     }
     els.list.replaceChildren(frag);
-    if (items.length > 400) els.list.append(toElement(html`<li class="sb-loading">Showing the first 400 — refine the filters to see more.</li>`));
+    if (items.length > 400) els.list.append(toElement(html`<li class="sb-loading">Showing the first 400. Refine the filters to see more.</li>`));
   }
 
   function syncMap(): void {
@@ -341,7 +341,7 @@ async function startConsole(session: ManagerSession): Promise<void> {
           ${poi.submitter || poi.source === 'form'
             ? html`<div class="sb-drawer__section">
                 <div class="sb-private">
-                  <p class="sb-private__title">${icon('lock', { size: 14 })}Submitted by — private, never published</p>
+                  <p class="sb-private__title">${icon('lock', { size: 14 })}Submitted by (private, never published)</p>
                   <dl class="sb-dl">
                     ${dl('Name', poi.submitter?.name)}
                     ${poi.submitter?.email ? html`<dt>E-mail</dt><dd><a href="mailto:${poi.submitter.email}">${poi.submitter.email}</a></dd>` : ''}
@@ -401,12 +401,12 @@ async function startConsole(session: ManagerSession): Promise<void> {
             ${fld('website', 'Website', inp('website', poi.website, html`type="url" maxlength="255" dir="ltr"`))}
             ${fld('openingHours', 'Opening hours', inp('openingHours', poi.openingHours, html`maxlength="255"`))}
             <div class="sb-form-row sb-form-row--2">
-              ${fld('priceLevel', 'Price level', sel('priceLevel', poi.priceLevel, [['', '—'], ['1', '$'], ['2', '$$'], ['3', '$$$'], ['4', '$$$$']]))}
-              ${fld('stars', 'Stars', sel('stars', poi.stars, [['', '—'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']]))}
+              ${fld('priceLevel', 'Price level', sel('priceLevel', poi.priceLevel, [['', 'Not set'], ['1', '$'], ['2', '$$'], ['3', '$$$'], ['4', '$$$$']]))}
+              ${fld('stars', 'Stars', sel('stars', poi.stars, [['', 'Not set'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']]))}
             </div>
             <div class="sb-form-row sb-form-row--2">
-              ${fld('wifi', 'Wi-Fi', sel('wifi', poi.wifi, [['', '—'], ['yes', 'Yes'], ['no', 'No'], ['unknown', 'Unknown']]))}
-              ${fld('wheelchair', 'Wheelchair', sel('wheelchair', poi.wheelchair, [['', '—'], ['yes', 'Yes'], ['limited', 'Limited'], ['no', 'No'], ['unknown', 'Unknown']]))}
+              ${fld('wifi', 'Wi-Fi', sel('wifi', poi.wifi, [['', 'Not set'], ['yes', 'Yes'], ['no', 'No'], ['unknown', 'Unknown']]))}
+              ${fld('wheelchair', 'Wheelchair', sel('wheelchair', poi.wheelchair, [['', 'Not set'], ['yes', 'Yes'], ['limited', 'Limited'], ['no', 'No'], ['unknown', 'Unknown']]))}
             </div>
             ${fld('imageUrl', 'Photo URL', inp('imageUrl', poi.imageUrl, html`type="url" maxlength="500" dir="ltr"`))}
             ${fld('imageCredit', 'Photo credit', inp('imageCredit', poi.imageCredit, html`maxlength="255"`))}
@@ -480,7 +480,7 @@ async function startConsole(session: ManagerSession): Promise<void> {
       const updated = await mgr.setStatus(poi.id, status, note);
       replacePoi(updated);
       renderAll();
-      toast(`“${updated.name}” ${labels[status]}${status === 'approved' ? ' — now visible in the public app' : ''}.`, {
+      toast(`“${updated.name}” ${labels[status]}${status === 'approved' ? ' and is now visible in the public app' : ''}.`, {
         tone: status === 'rejected' ? 'warning' : 'success',
         action: status === 'approved' ? { label: 'View', onClick: () => window.open(poiDeepLink(updated.id), '_blank', 'noopener') } : undefined,
       });
