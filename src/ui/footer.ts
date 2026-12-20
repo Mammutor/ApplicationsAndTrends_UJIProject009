@@ -17,7 +17,6 @@ export function mountSiteFooter(target: HTMLElement): void {
             <div class="sb-footer__about">
               ${logoLockup({ variant: 'inverse', size: 36 })}
               <p>${BRAND.description}</p>
-              <p class="sb-text-sm">${icon('mail', { size: 14 })} <a href="mailto:${BRAND.contactEmail}">${BRAND.contactEmail}</a></p>
             </div>
             <div>
               <h2 class="sb-footer__title">Explore</h2>
